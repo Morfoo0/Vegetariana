@@ -1,0 +1,9 @@
+
+_OpenInEditor.lock
+*.lock
+*.user
+*.bak
+Compiled/
+_Debug/
+AudioCache/
+nul

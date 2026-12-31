@@ -1,0 +1,16 @@
+// Salas
+#define SALA_TITULO 2
+#define SALA_COMIDA 3
+#define SALA_ALTERNO 4
+// 1.2 La nevera
+#define SALA_NEVERA 5
+#define SALA_DESAYUNO 6
+#define SALA_DORMITORIO 7
+
+// En todas las habitaciones el hotspot 1 es la puerta: se cruza con un clic, sin verbo.
+#define HOTSPOT_PUERTA 1
+
+// Los clics sobre cElla llegan a on_call() de la habitacion como CLIC_ELLA + modo del cursor.
+#define CLIC_ELLA 100
+
+import void Menu_Abrir();
