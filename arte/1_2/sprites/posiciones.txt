@@ -1,13 +1,13 @@
 nombre ancho alto x y   (x, y = esquina inferior izquierda en la escena de 320 x 180)
 nevera_1 78 126 178 152
 nevera_2 78 126 178 152
-nevera_2_mas_abierta 92 126 178 152
+nevera_2_mas_abierta 96 126 178 152
 sombra_1 129 28 32 180
 sombra_2 133 34 44 180
-ella_1_0 33 86 136 154
-ella_2_0 33 86 152 148
-ella_1_1 33 85 136 154
-ella_2_1 33 85 152 148
+ella_1_0 38 90 134 156
+ella_2_0 38 90 150 150
+ella_1_1 38 90 134 156
+ella_2_1 38 90 150 150
 giro_1 38 90 134 156
 giro_2 38 90 134 156
 giro_3 38 90 134 156
@@ -17,8 +17,8 @@ giro_0 38 90 134 156
 gota 2 4 176 123
 charco 12 3 170 151
 reloj_las_cuatro 23 23 101 42
-ella_dia_0 33 86 76 146
-ella_dia_1 33 85 76 146
+ella_dia_0 38 90 74 148
+ella_dia_1 38 90 74 148
 giro_dia_0 38 90 74 148
 giro_dia_1 38 90 74 148
 giro_dia_2 38 90 74 148
@@ -34,8 +34,8 @@ mancha 10 5 201 130
 puerta_abierta 50 112 16 140
 puerta_cerrandose 50 112 16 140
 puerta_cerrada 50 112 16 140
-sombra_pasillo_1 72 30 218 164
-sombra_pasillo_2 96 40 196 173
+sombra_pasillo_1 43 38 252 171
+sombra_pasillo_2 50 45 246 178
 marido_espaldas_0_noche 40 98 140 156
 marido_espaldas_1_noche 40 98 140 156
 marido_espaldas_2_noche 40 98 140 156
@@ -54,6 +54,12 @@ ella_perfil_4_noche 40 92 140 154
 marido_perfil_5_noche 48 98 136 156
 ella_perfil_5_noche 40 92 140 154
 ella_llevada_noche 48 92 140 154
+ella_llevada_0_noche 48 92 140 154
+ella_llevada_1_noche 48 92 140 154
+ella_llevada_2_noche 48 92 140 154
+ella_llevada_3_noche 48 92 140 154
+ella_llevada_4_noche 48 92 140 154
+ella_llevada_5_noche 48 92 140 154
 marido_espaldas_0_dia 40 98 140 156
 marido_espaldas_1_dia 40 98 140 156
 marido_espaldas_2_dia 40 98 140 156
@@ -72,3 +78,10 @@ ella_perfil_4_dia 40 92 140 154
 marido_perfil_5_dia 48 98 136 156
 ella_perfil_5_dia 40 92 140 154
 ella_llevada_dia 48 92 140 154
+ella_llevada_0_dia 48 92 140 154
+ella_llevada_1_dia 48 92 140 154
+ella_llevada_2_dia 48 92 140 154
+ella_llevada_3_dia 48 92 140 154
+ella_llevada_4_dia 48 92 140 154
+ella_llevada_5_dia 48 92 140 154
+marido_sentado_dia 36 69 128 180

@@ -117,8 +117,10 @@ def standing(x, y, b=0, giro=0):
         l = hx + 8 - w                      # piel lisa, sin un solo rasgo
         P([[l + 1, y + 3 + b], [hx + 6, y + 3 + b], [hx + 8, y + 7 + b], [hx + 8, y + 13 + b], [hx + 5, y + 18 + b], [l + 2, y + 18 + b], [l, y + 13 + b], [l, y + 7 + b]], s)
         if w >= 6:
-            R(hx + 1, y + 18 + b, 4, 3, '#b98a72')
-        P([[hx - 8, y + 5 + b], [hx - 5, y + b], [hx + 5, y + b], [hx + 8, y + 5 + b], [hx + 5, y + 4 + b], [l, y + 5 + b]], '#17121a')
+            R(hx + 1, y + 18 + b, 4, 3, s)      # el cuello, del mismo tono que el ovalo
+        # flequillo: un arco que baja por las dos sienes, no una visera recta
+        P([[hx - 8, y + 7 + b], [hx - 7, y + 3 + b], [hx - 4, y + b], [hx + 4, y + b], [hx + 7, y + 3 + b], [hx + 8, y + 7 + b], [hx + 8, y + 10 + b],
+           [hx + 7, y + 7 + b], [hx + 5, y + 5 + b], [hx + 2, y + 4 + b], [l + 3, y + 4 + b], [l + 1, y + 6 + b], [l, y + 9 + b], [l - 1, y + 6 + b]], '#17121a')
         for j in range((w + 2) // 5):       # el pelo cruza la piel
             sx = l + 2 + j * 5
             P([[sx, y + 3 + b], [sx + 1, y + 3 + b], [sx + 1 + (j % 2), y + 20 + b + j % 3], [sx + (j % 2), y + 20 + b + j % 3]], '#17121a')
@@ -126,6 +128,34 @@ def standing(x, y, b=0, giro=0):
 
 # Propuesta (no esta en el demo): el marido de espaldas, en pijama.
 PJ, PJD, PJO, SK, SKD, PELO = '#587596', '#31496a', '#1c2d48', '#dcaa8a', '#b88068', '#120d16'
+
+
+# La cabeza vista por detras: el pelo baja hasta la nuca y se estrecha hacia el cuello.
+def cabeza_espaldas(x, y):
+    P([[x - 7, y + 9], [x - 7, y + 3], [x - 4, y], [x + 4, y], [x + 7, y + 3], [x + 7, y + 9], [x + 6, y + 12], [x + 4, y + 15], [x + 2, y + 17],
+       [x - 2, y + 17], [x - 4, y + 15], [x - 6, y + 12]], PELO)
+    linea([[x - 3, y + 1], [x - 2, y + 5]], '#76707a')                  # la raya
+    R(x - 8, y + 7, 2, 4, SKD); R(x + 7, y + 7, 2, 4, SK)
+    R(x - 8, y + 6, 2, 1, '#08060a'); R(x + 7, y + 6, 2, 1, '#08060a')  # patillas de las gafas
+
+
+# 2. Sentado a la mesa, de espaldas, en el borde de abajo de la escena. y = coronilla; el asiento queda en y + 59.
+def hombre_sentado(x, y):
+    SI, SID = '#6b452c', '#4a2c1e'
+    P([[x - 5, y + 19], [x + 5, y + 19], [x + 12, y + 26], [x + 12, y + 40], [x + 11, y + 59], [x - 11, y + 59], [x - 12, y + 40], [x - 12, y + 26]], PJ)
+    P([[x - 5, y + 19], [x - 1, y + 19], [x - 2, y + 59], [x - 11, y + 59], [x - 12, y + 40], [x - 12, y + 26]], PJD)
+    for i in (-8, -4, 0, 4, 8):
+        R(x + i, y + 27, 1, 31, PJO if i < 0 else PJD)
+    P([[x - 13, y + 27], [x - 9, y + 23], [x - 12, y + 45], [x - 17, y + 45]], PJD)     # los brazos, doblados hacia la mesa
+    P([[x + 9, y + 23], [x + 13, y + 27], [x + 17, y + 45], [x + 12, y + 45]], PJ)
+    R(x - 5, y + 18, 11, 2, '#cfe3d2')
+    R(x - 3, y + 14, 7, 5, SK); R(x - 3, y + 14, 3, 5, SKD)
+    E(x, y + 8, 7, 8, SK)
+    cabeza_espaldas(x, y)
+    # la silla: el respaldo queda delante de su espalda
+    R(x - 14, y + 58, 29, 4, SI); R(x - 14, y + 61, 29, 1, SID)
+    R(x - 14, y + 30, 3, 50, SI); R(x + 12, y + 30, 3, 50, SI); R(x - 14, y + 30, 1, 50, SID)
+    R(x - 14, y + 30, 29, 4, SI); R(x - 14, y + 33, 29, 1, SID); R(x - 11, y + 45, 23, 3, SI)
 
 
 # El marido, como en su retrato: pelo corto con raya a un lado, gafas, hombros caidos. En pijama.
@@ -145,10 +175,7 @@ def hombre_espaldas(x, y, f=0):
     R(x - 5, y + 18, 11, 2, '#cfe3d2')                                  # cuello del pijama
     R(x - 3, y + 14, 7, 5, SK); R(x - 3, y + 14, 3, 5, SKD)
     E(x, y + 8, 7, 8, SK)
-    P([[x - 7, y + 8], [x - 7, y + 3], [x - 4, y], [x + 4, y], [x + 7, y + 3], [x + 7, y + 8], [x + 5, y + 11], [x - 5, y + 11]], PELO)
-    linea([[x - 3, y + 1], [x - 2, y + 5]], '#76707a')                  # la raya
-    R(x - 8, y + 7, 2, 4, SKD); R(x + 7, y + 7, 2, 4, SK)
-    R(x - 8, y + 6, 2, 1, '#08060a'); R(x + 7, y + 6, 2, 1, '#08060a')  # patillas de las gafas
+    cabeza_espaldas(x, y)
 
 
 def _pierna(hx, hy, ang, largo, sube, ancho, c, pie, cpie):
@@ -198,15 +225,17 @@ def ella_perfil(x, y, i=None, llevada=False):
     ang = 0 if i is None else .32 * math.sin(t)
     c = 0 if i is None else math.cos(t)
     y += 1 if i is not None and abs(math.sin(t)) < .5 else 0
-    if llevada:
+    quieta = llevada and i is None
+    if quieta:
         _pierna(x - 1, y + 60, -.3, 25, 0, 5, sd, 7, sd); _pierna(x, y + 60, -.08, 25, 0, 5, s, 7, s)
     else:
         _pierna(x, y + 60, -ang, 25, max(0, -c) * 2, 5, sd, 7, sd)
     P([[x - 5, y + 20], [x + 4, y + 20], [x + 7, y + 40], [x + 10, y + 68], [x - 11, y + 68], [x - 8, y + 40]], n)
     P([[x - 5, y + 20], [x - 1, y + 20], [x - 3, y + 44], [x - 4, y + 68], [x - 11, y + 68], [x - 8, y + 40]], nd)
-    if not llevada:
+    if not quieta:
         _pierna(x, y + 60, ang, 25, max(0, c) * 2, 5, s, 7, s)
         P([[x - 6, y + 60], [x + 6, y + 60], [x + 10, y + 68], [x - 11, y + 68]], n); P([[x - 6, y + 60], [x - 2, y + 60], [x - 4, y + 68], [x - 11, y + 68]], nd)
+    if not llevada:
         _brazo(x, y + 23, -ang * .7, 28, 4, s, s)
     else:
         P([[x, y + 22], [x + 3, y + 24], [x + 22, y + 35], [x + 21, y + 39], [x, y + 28]], s); R(x + 21, y + 35, 4, 4, s)
@@ -471,9 +500,11 @@ def pasillo(puerta=0):
 
 
 # La sombra de ella, quieta, tendida sobre la franja de luz. Mas grande cuanto mas cerca esta de la nevera.
+# Una mujer de pie: dos piernas cortas y gruesas que nacen en el umbral, camison ancho por abajo, hombros, y la cabeza con su melena.
 def sombra_pasillo(escala):
-    fig = [(-7, 0), (-3, 0), (-3, 20), (3, 20), (3, 0), (7, 0), (7, 20), (12, 20), (11, 44), (10, 62), (6, 67), (8, 72), (8, 81), (5, 86), (-5, 86), (-8, 81), (-8, 72), (-6, 67), (-10, 62), (-11, 44), (-12, 20), (-7, 20)]
-    P([[285 + u * escala * .8 - v * escala * .74, 134 + v * escala * .34 + u * escala * .06] for u, v in fig], '#1d1520')
+    fig = [(-12, 0), (-3, 0), (-3, 16), (3, 16), (3, 0), (12, 0), (12, 16), (23, 16), (19, 34), (15, 50), (14, 58), (11, 60), (6, 64),
+           (10, 70), (10, 79), (8, 85), (4, 89), (-4, 89), (-8, 85), (-10, 79), (-10, 70), (-6, 64), (-11, 60), (-14, 58), (-15, 50), (-19, 34), (-23, 16), (-12, 16)]
+    P([[283 + u * escala * .85 - v * escala * .36, 133 + v * escala * .5 + u * escala * .04] for u, v in fig], '#1d1520')
 
 
 def retrato(b):                 # del demo: -4 juzga, 0 duda, 2 mira, 5 ve
@@ -581,7 +612,7 @@ def letra():
     return ImageFont.truetype(FUENTE, 20)       # VT323 es nativa a 20 px: 8 px por letra
 
 
-def panel(estado, baro=0, texto='', cara=None, opciones=(), barra=1.0):
+def panel(estado, baro=0, texto='', cara=None, opciones=(), barra=1.0, sigue=False):
     im = Image.new('RGB', (320, 60), tuple(hexc(UI['panel'])))
     d = ImageDraw.Draw(im); d.fontmode = '1'
     f = letra()
@@ -599,10 +630,13 @@ def panel(estado, baro=0, texto='', cara=None, opciones=(), barra=1.0):
             boton(4, y, 312, 18 if len(opciones) == 3 else 20, t, 'deep', 'edge', 'tragar' if t == 'Tragar' else 'bone')
         return im
     im.paste(cara, (4, 18))
-    if estado == 'narra':
+    if estado == 'narra':       # hasta tres lineas; el barometro se oculta para usar todo el ancho
         import textwrap
         for k, ln in enumerate(textwrap.wrap(texto, 33)[:3]):
-            d.text((48, -1 + k * 16), ln, font=f, fill=c('bone'))
+            d.text((48, 1 + k * 18), ln, font=f, fill=c('bone'))
+        if sigue:               # la frase no cabia: continua con un clic
+            d.polygon([(306, 51), (314, 51), (310, 55)], fill=c('dim'))
+        return im
     else:
         d.text((4, -2), texto, font=f, fill=c('dim'))
         on = estado == 'relato'
@@ -701,7 +735,7 @@ def main():
     noche = lambda n=1: (lambda: kitchen(nevera=n))
     a, _ = render(noche(1), luz_noche)
     S['cocina_noche'] = fondo('cocina_noche', a)
-    for n, nom, x1 in ((1, 'nevera_1', 256), (2, 'nevera_2', 256), (3, 'nevera_2_mas_abierta', 270)):
+    for n, nom, x1 in ((1, 'nevera_1', 256), (2, 'nevera_2', 256), (3, 'nevera_2_mas_abierta', 274)):
         a, _ = render(noche(n), luz_noche)
         S[nom] = recorte(nom, a, 178, 26, x1, 152)
     sombra1 = [[142, 152], [162, 152], [96, 180], [30, 180]]
@@ -709,8 +743,8 @@ def main():
     for nom, pts in (('sombra_1', sombra1), ('sombra_2', sombra2)):
         S[nom] = sprite(nom, *render(noche(1), luz_noche, extra=lambda: P(pts, '#3a2620')))
     for b in (0, 1):
-        S['ella_1_%d' % b] = sprite('ella_1_%d' % b, *render(noche(1), luz_noche, extra=lambda: standing(152, 68, b)))
-        S['ella_2_%d' % b] = sprite('ella_2_%d' % b, *render(noche(2), luz_noche, extra=lambda: standing(168, 62, b)))
+        S['ella_1_%d' % b] = celda('ella_1_%d' % b, *render(noche(1), luz_noche, extra=lambda: standing(152, 68, b)), 134, 66, 172, 156)
+        S['ella_2_%d' % b] = celda('ella_2_%d' % b, *render(noche(2), luz_noche, extra=lambda: standing(168, 62, b)), 150, 60, 188, 150)
     for k in range(1, 6):
         a, m = render(noche(1), luz_noche, extra=lambda: standing(152, 68, 0, k))
         S['giro_%d' % k] = celda('giro_%d' % k, a, m, 134, 66, 172, 156)
@@ -726,7 +760,7 @@ def main():
     a, _ = render(lambda: dia((5, 3)), luz_sol, 22)
     S['reloj_las_cuatro'] = recorte('reloj_las_cuatro', a, 101, 19, 124, 42)
     for b in (0, 1):
-        S['ella_dia_%d' % b] = sprite('ella_dia_%d' % b, *render(dia, luz_sol, 22, extra=lambda: standing(92, 60, b)))
+        S['ella_dia_%d' % b] = celda('ella_dia_%d' % b, *render(dia, luz_sol, 22, extra=lambda: standing(92, 60, b)), 74, 58, 112, 148)
     for k in (0, 1, 2, 3):
         a, m = render(dia, luz_sol, 22, extra=lambda: standing(92, 60, 0, k))
         S['giro_dia_%d' % k] = celda('giro_dia_%d' % k, a, m, 74, 58, 112, 148)
@@ -747,7 +781,7 @@ def main():
     for k, nom in enumerate(('puerta_abierta', 'puerta_cerrandose', 'puerta_cerrada')):
         a, _ = render(lambda: pasillo(k), luz_pasillo)
         S[nom] = recorte(nom, a, 16, 28, 66, 140)
-    for k, e in ((1, 1.0), (2, 1.32)):
+    for k, e in ((1, .84), (2, 1.0)):
         S['sombra_pasillo_%d' % k] = sprite('sombra_pasillo_%d' % k, *render(pasillo, luz_pasillo, extra=lambda: sombra_pasillo(e)))
     # ---- las figuras que andan, de noche y de dia ----
     for luz, suf in ((NOCHE, 'noche'), (DIA, 'dia')):
@@ -761,6 +795,10 @@ def main():
             cel('marido_perfil_%d' % i, lambda: hombre_perfil(160, 60, i), 136, 58, 184, 156)
             cel('ella_perfil_%d' % i, lambda: ella_perfil(160, 64, i), 140, 62, 180, 154)
         cel('ella_llevada', lambda: ella_perfil(160, 64, None, True), 140, 62, 188, 154)
+        for i in range(6):
+            cel('ella_llevada_%d' % i, lambda: ella_perfil(160, 64, i, True), 140, 62, 188, 154)
+    a, m = render(negro, DIA, 20, extra=lambda: hombre_sentado(146, 113))
+    S['marido_sentado_dia'] = celda('marido_sentado_dia', a, m, 128, 111, 164, 180)
     # ---- interfaz ----
     caras = {n: guardar('interfaz', 'retrato_' + n, retrato(b)) for n, b in (('juzga', -4), ('duda', 0), ('mira', 2), ('ve', 5))}
     with open(os.path.join(SALIDA, 'interfaz', 'colores.txt'), 'w', encoding='utf-8') as f:
@@ -802,8 +840,8 @@ def main():
                                  panel('decision', opciones=('Llevarla a la cama', 'Sacudirla'), barra=.7))),
         ('7. Sacudirla: último fotograma', maqueta('07', S['cocina_noche'], ['sombra_1', 'giro_5', ('marido_perfil_quieto_noche', 196, 164, 1)], panel('apagado', -2, '', duda))),
         ('8. Llevarla a la cama', maqueta('08', S['cocina_noche'], [('ella_llevada_noche', 226, 166, 0), ('marido_perfil_2_noche', 262, 170, 0)], panel('apagado', 0, '', duda))),
-        ('9. El desayuno', maqueta('09', S['desayuno'], ['ella_dia_0', 'arroz_lleno', ('marido_espaldas_0_dia', 150, 179, 0)], panel('narra', 0, '¿Ves? No era nada.', duda))),
-        ('10. El hilo y las cuatro', maqueta('10', S['desayuno'], ['reloj_las_cuatro', 'giro_dia_3', 'arroz_hilo_3', ('marido_espaldas_0_dia', 150, 179, 0)],
+        ('9. El desayuno', maqueta('09', S['desayuno'], ['ella_dia_0', 'arroz_lleno', 'marido_sentado_dia'], panel('narra', 0, '¿Ves? No era nada.', duda))),
+        ('10. El hilo y las cuatro', maqueta('10', S['desayuno'], ['reloj_las_cuatro', 'giro_dia_3', 'arroz_hilo_3', 'marido_sentado_dia'],
                                              panel('apagado', 0, '', duda), ('La de siempre.', 'ella', 44))),
         ('11. Segunda vez: más carne, más cerca', maqueta('11', S['cocina_noche'], ['nevera_2', 'sombra_2', 'ella_2_0', ('marido_espaldas_0_noche', 262, 174, 0)],
                                                            panel('narra', -2, 'Ya le he puesto la mano en el hombro. Sé lo fría que está.', duda))),
@@ -818,16 +856,18 @@ def main():
     hoja('1_maquetas', M, 3, 2, (320, 240))
     hoja('2_fondos', [(n, S[n]) for n in ('cocina_noche', 'desayuno', 'dormitorio', 'pasillo')], 2, 3, (320, 180))
     hoja('3_ella', [(n, S[n]) for n in ['ella_1_0', 'ella_2_0'] + ['giro_%d' % k for k in range(1, 6)] + ['ella_dia_0'] + ['giro_dia_%d' % k for k in (1, 2, 3)]
-                    + ['ella_perfil_%d_noche' % i for i in range(6)] + ['ella_llevada_noche'] + ['ella_perfil_%d_dia' % i for i in range(6)] + ['ella_llevada_dia']], 7, 3, (48, 92))
+                    + ['ella_perfil_%d_noche' % i for i in range(6)] + ['ella_llevada_noche'] + ['ella_perfil_%d_dia' % i for i in range(6)] + ['ella_llevada_dia']
+                    + ['ella_llevada_%d_noche' % i for i in range(6)]], 7, 3, (48, 92))
     hoja('4_marido', [(n, S[n]) for n in ['marido_espaldas_%d_noche' % i for i in range(4)] + ['marido_perfil_quieto_noche'] + ['marido_perfil_%d_noche' % i for i in range(6)]
-                      + ['marido_espaldas_%d_dia' % i for i in range(4)] + ['marido_perfil_quieto_dia'] + ['marido_perfil_%d_dia' % i for i in range(6)]], 11, 3, (48, 98))
+                      + ['marido_espaldas_%d_dia' % i for i in range(4)] + ['marido_perfil_quieto_dia'] + ['marido_perfil_%d_dia' % i for i in range(6)] + ['marido_sentado_dia']], 11, 3, (48, 98))
     hoja('5_objetos', [(n, S[n]) for n in ('nevera_1', 'nevera_2', 'nevera_2_mas_abierta', 'puerta_abierta', 'puerta_cerrandose', 'puerta_cerrada', 'arroz_lleno', 'arroz_medio',
                                            'arroz_hilo_1', 'arroz_hilo_2', 'arroz_hilo_3', 'reloj_las_cuatro', 'marido_acostado', 'bulto', 'mancha',
                                            'sombra_pasillo_1', 'sombra_pasillo_2', 'gota', 'charco')], 6, 3, (94, 128))
     I = [('juzga  (-6 a -3)', panel('apagado', -4, '', caras['juzga'])), ('duda  (-2 a 0)', panel('relato', -1, 'Mirar la nevera', duda)),
          ('mira  (1 a 3)', panel('relato', 2, 'Hablar con ella', caras['mira'])), ('ve  (4 a 6)', panel('narra', 5, 'No me dijo cuál. No se lo pregunté.', caras['ve'])),
          ('decisión', panel('decision', opciones=('Llevarla a la cama', 'Sacudirla'), barra=.55)), ('un solo botón', panel('decision', opciones=('¿Qué te pasa?',), barra=None)),
-         ('narración larga (tres líneas)', panel('narra', 0, 'Le toco el hombro para que me deje el grifo. Se aparta. Nunca hubo que pedirle las cosas dos veces.', duda))]
+         ('narración larga: primera parte', panel('narra', 0, 'Le toco el hombro para que me deje el grifo. Se aparta.', duda, sigue=True)),
+         ('narración larga: tras el clic', panel('narra', 0, 'Nunca hubo que pedirle las cosas dos veces.', duda))]
     hoja('6_interfaz', I + [('retrato ' + n, caras[n]) for n in caras], 2, 3, (320, 60))
     print(len(POS), 'sprites')
 
