@@ -23,8 +23,6 @@ import void Narrar(int numero);
 import void Ella_Dice(int numero);
 import void Ella_Dice_En(int x, int y, int ancho, int numero);
 import void Voz_Dice(int numero);
-// Acotacion de sonido escrita, mientras no haya audio.
-import void Sonido(TextoSonido cual);
 // Frase corta que no bloquea: la unica permitida durante la barra de tiempo.
 import void Frase_Fondo(Character *quien, int numero);
 

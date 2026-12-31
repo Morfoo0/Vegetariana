@@ -1,0 +1,18 @@
+nombre, ancho, alto, x, y (esquina inferior izquierda, como las pide AGS)
+camisa_silla, 29, 22, 141, 117
+cena_llena, 138, 25, 114, 163
+cena_vacia, 138, 25, 114, 163
+ella_friega_0, 40, 90, 34, 148
+ella_friega_1, 40, 90, 34, 148
+ella_quieta_luz, 40, 90, 34, 148
+marido_espaldas_0_calida, 40, 98, 140, 156
+marido_espaldas_1_calida, 40, 98, 140, 156
+marido_espaldas_2_calida, 40, 98, 140, 156
+marido_espaldas_3_calida, 40, 98, 140, 156
+marido_perfil_quieto_calida, 48, 98, 136, 156
+marido_perfil_0_calida, 48, 98, 136, 156
+marido_perfil_1_calida, 48, 98, 136, 156
+marido_perfil_2_calida, 48, 98, 136, 156
+marido_perfil_3_calida, 48, 98, 136, 156
+marido_perfil_4_calida, 48, 98, 136, 156
+marido_perfil_5_calida, 48, 98, 136, 156

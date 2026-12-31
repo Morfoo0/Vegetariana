@@ -5,7 +5,7 @@
 # Arbol, puerta, piezas y charco salen como sprites sueltos y con variantes, para la 1.5 y la 1.12.
 import math, os
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 import arte_1_2 as A
 from arte_1_2 import R, P, E, linea, lamp, hexc, W, H, BAYER
@@ -54,19 +54,19 @@ def entero(nombre, a, m):               # sprite de pantalla completa (320 x 180
 
 # --- dibujo con giro y escala alrededor de un punto: asi cuelgan y se balancean las piezas ---
 class Giro:
-    px, py, ang, s, tinte = 160, 0, 0.0, 1.0, None
+    px, py, ang, s, tinte, mx = 160, 0, 0.0, 1.0, None, 1
 
 
 T = Giro()
 
 
-def poner(px, py, ang=0, s=1.0, tinte=None):
-    T.px, T.py, T.ang, T.s, T.tinte = px, py, math.radians(ang), s, tinte
+def poner(px, py, ang=0, s=1.0, tinte=None, mx=1):
+    T.px, T.py, T.ang, T.s, T.tinte, T.mx = px, py, math.radians(ang), s, tinte, mx
 
 
 def tp(pts):
     c, sn = math.cos(T.ang), math.sin(T.ang)
-    return [[T.px + (x * c + y * sn) * T.s, T.py + (-x * sn + y * c) * T.s] for x, y in pts]
+    return [[T.px + (x * T.mx * c + y * sn) * T.s, T.py + (-x * T.mx * sn + y * c) * T.s] for x, y in pts]
 
 
 def TP(pts, c):
@@ -161,26 +161,26 @@ def luz_arbol(x, y):                    # detras del arbol el cielo esta un poco
 def pies(paso):                         # los pies descalzos de ella, vistos desde arriba. paso 0 o 1: cual va delante
     for lado in (0, 1):
         d = 1 if lado == 0 else -1      # hacia donde cae el dedo gordo
-        x = 160 - d * 30
-        y = 134 if lado == paso else 148
-        E(x, y + 8, 17, 9, '#7c7a88')                   # la nieve hundida alrededor
-        P([[x - 10, 180], [x - 12, y + 20], [x - 12, y + 7], [x - 8, y + 1], [x + 8, y + 1], [x + 12, y + 7], [x + 12, y + 22], [x + 9, 180]], PIEL)
-        P([[x - d * 12, y + 7], [x - d * 8, y + 1], [x - d * 5, y + 1], [x - d * 7, y + 22], [x - d * 6, 180], [x - d * 10, 180], [x - d * 12, y + 20]], PIEL_O)
-        for i in range(5):              # los dedos: el gordo por dentro
-            w = 6 if i == 0 else 4
-            tx = x + d * (9 - i * 5) - w // 2
-            h = 7 - i
-            R(tx, y - h + i + 1, w, h + 1, PIEL)
-            R(tx, y - h + i + 1, w, 2, PIEL_L)          # las unas
-            R(tx + (w - 1 if d > 0 else 0), y - h + i + 3, 1, h - 2, PIEL_O)
-        R(x - 5, y + 9, 10, 1, PIEL_O); R(x - 3, y + 15, 7, 1, PIEL_O)          # los tendones del empeine
-        E(x - d * 13, y + 16, 3, 5, '#c8c6ce'); E(x + d * 2, y - 1 + (2 - paso), 4, 1, '#c8c6ce')      # nieve pegada
+        x = 160 - d * 25
+        y = 150 if lado == paso else 158
+        E(x, y + 6, 12, 6, '#7c7a88')                   # la nieve hundida alrededor
+        # empeine estrecho, que se ensancha hacia los dedos
+        P([[x - 5, 180], [x - 6, y + 10], [x - 8, y + 4], [x - 7, y + 1], [x + 7, y + 1], [x + 8, y + 4], [x + 6, y + 10], [x + 5, 180]], PIEL)
+        P([[x - d * 5, 180], [x - d * 6, y + 10], [x - d * 8, y + 4], [x - d * 7, y + 1], [x - d * 5, y + 1], [x - d * 4, y + 10], [x - d * 3, 180]], PIEL_O)
+        for i in range(5):              # dedos pequenos y juntos, en arco; el gordo por dentro
+            w = 4 if i == 0 else 3
+            tx = x + d * (5.5 - i * 3.1) - w / 2
+            alto = (4, 4, 3, 3, 2)[i]
+            R(round(tx), y - alto + (0, 0, 1, 2, 3)[i] + 1, w, alto, PIEL)
+            R(round(tx), y - alto + (0, 0, 1, 2, 3)[i] + 1, w, 1, PIEL_L)
+        R(x - 4, y + 5, 8, 1, PIEL_O)                   # donde nacen los dedos
 
 
 # El arbol partido: una Y abierta por un rayo. La mitad izquierda esta muerta y astillada;
 # la derecha sigue viva. hojas: 2 (1.3), 1 (1.5), 0 (1.12).
 def arbol(hojas=2):
     N = '#05070c'
+    NV = '#b6b4bc'
     cx, base = 160, 150
     P([[cx - 34, base + 6], [cx - 20, base - 12], [cx + 20, base - 12], [cx + 34, base + 6], [cx + 12, base + 1], [cx - 12, base + 1]], N)
     # mitad muerta: se ha abierto y cae hacia la izquierda. Termina rota, sin una hoja
@@ -203,7 +203,10 @@ def arbol(hojas=2):
     P([[cx - 14, 96], [cx - 34, 72], [cx - 58, 52], [cx - 57, 55], [cx - 33, 75], [cx - 13, 99]], '#c8c6ce')
     P([[cx + 2, base - 10], [cx + 4, 116], [cx + 11, 92], [cx + 21, 68], [cx + 24, 71], [cx + 14, 95], [cx + 8, 118], [cx + 7, base - 10]], '#7c7a88')
     P([[cx - 5, base - 10], [cx - 2, 122], [cx, base - 10]], '#c8c6ce'); P([[cx + 1, base - 10], [cx + 3, 128], [cx + 5, base - 10]], '#a09ea8')
-    R(cx - 26, base - 13, 10, 1, '#b6b4bc'); R(cx + 58, 59, 14, 1, '#b6b4bc'); R(cx - 80, 39, 8, 1, '#b6b4bc')     # nieve
+    # la nieve, pegada al lomo de cada rama: sigue su borde de arriba
+    for pts in ([[cx + 33, 68], [cx + 54, 57], [cx + 73, 40]], [[cx + 57, 59], [cx + 83, 61]], [[cx - 65, 25], [cx - 80, 18]], [[cx - 82, 39], [cx - 91, 29]],
+                [[cx + 50, 17], [cx + 62, 4]], [[cx - 19, base - 13], [cx - 9, base - 11]], [[cx + 9, base - 11], [cx + 19, base - 13]]):
+        linea(pts, NV); linea([[x, y + 1] for x, y in pts], NV)
     # hojas: solo en el lado vivo. Verde, el unico color del bosque.
     copas = [(cx + 26, 8, 15, 9), (cx + 64, 3, 13, 8), (cx + 78, 36, 14, 9), (cx + 50, 22, 15, 9), (cx + 88, 60, 11, 7), (cx + 44, 0, 12, 6), (cx + 12, 22, 9, 6)]
     quedan = {2: 7, 1: 2, 0: 0}[hojas]
@@ -254,6 +257,17 @@ def hoja_cocina():                      # 1.5: en el hueco esta la puerta de su 
 def rendija():                          # la luz roja que sale por debajo
     R(104, 154, 112, 3, '#ff9070')
     P([[104, 157], [216, 157], [236, 180], [84, 180]], '#e06a5a')
+
+
+def rendija_cocina():                   # una raya de luz bajo la puerta y su reflejo en la nieve, nada mas
+    R(108, 154, 104, 2, '#ff9070')
+    P([[108, 156], [212, 156], [222, 172], [98, 172]], '#e06a5a')
+
+
+def luz_fachada_cocina(x, y):           # 1.5: la luz sale por debajo y solo toca el suelo; la puerta no se ilumina
+    r = lamp(x, y, 160, 162, 40) * 1.5 * np.clip((y - 153) / 3, 0, 1)
+    a = .46
+    return [a + r * 1.5, a * 1.02 + r * .42, a * 1.15 + r * .36]
 
 
 def luz_fachada(x, y):
@@ -384,19 +398,24 @@ def pieza_canal():                      # media res: la mas grande. No cabe en p
     TS([(41, 100), (42, 150)], 1.2, BRILLO)
 
 
-def pieza_paletilla():                  # cuelga mas abajo, de una cadena
+def pieza_paletilla():                  # plana y ancha; cuelga mas abajo, de una cadena
     for y in range(-30, 30, 5):
         TE(0, y, 1.6, 2.4, HIERRO)
     TS([(0, 28), (4, 33), (0, 38)], 1.6, '#a8a3a6')
-    TS([(8, 118), (10, 156)], 5.5, HUESO); TE(10, 158, 5, 4, HUESO); TS([(10.5, 120), (12.5, 154)], 1.6, HUESO_O)      # el codillo
-    TP([(-6, 34), (8, 32), (25, 44), (35, 66), (32, 92), (20, 112), (12, 132), (2, 130), (-4, 114), (-22, 104), (-33, 80), (-29, 56), (-17, 42)], CARNE)
-    TP([(25, 44), (35, 66), (32, 92), (20, 112), (12, 132), (7, 131), (14, 108), (24, 88), (26, 66), (18, 48)], CARNE_O)
-    TP([(-4, 40), (12, 42), (16, 70), (6, 74), (-6, 62)], HUESO); TP([(10, 42), (12, 42), (16, 70), (6, 74), (12, 66)], HUESO_O)    # la pala
-    TP([(-29, 56), (-17, 42), (-12, 46), (-22, 60), (-25, 82), (-18, 100), (-22, 104), (-33, 80)], GRASA)
-    TP([(-25, 82), (-18, 100), (-22, 104), (-29, 90)], GRASA_O)
-    TS([(-8, 70), (-4, 96), (4, 112)], 1.2, CARNE_O)
-    TS([(-16, 64), (-17, 90)], 2.5, CARNE_L); TS([(-15, 70), (-16, 80)], 1.2, BRILLO)
-    TS([(0, 130), (0, 138)], 1.2, CARNE_O)
+    TS([(4, 112), (6, 150)], 5.5, HUESO); TE(6, 152, 5, 4, HUESO); TS([(6.5, 114), (8.5, 148)], 1.6, HUESO_O)        # el codillo
+    TP([(-30, 38), (-8, 33), (20, 34), (38, 44), (43, 70), (35, 96), (18, 112), (10, 128), (-2, 128), (-8, 114), (-28, 106), (-41, 84), (-41, 54)], CARNE)
+    TP([(38, 44), (43, 70), (35, 96), (18, 112), (10, 128), (5, 128), (12, 108), (28, 92), (34, 70), (30, 48)], CARNE_O)
+    # el omoplato: un triangulo de hueso plano, con su cresta
+    TP([(-28, 42), (24, 40), (27, 46), (8, 90), (-4, 90)], HUESO)
+    TP([(20, 41), (24, 40), (27, 46), (8, 90), (4, 90), (20, 48)], HUESO_O)
+    TS([(-4, 43), (0, 66), (2, 88)], 2.2, HUESO_O); TS([(-5.5, 43), (-1.5, 66), (.5, 88)], 1, '#ffffff')
+    TP([(-28, 42), (24, 40), (24, 37), (-28, 39)], GRASA)                    # el cartilago del borde
+    TP([(-41, 54), (-30, 38), (-28, 44), (-36, 58), (-36, 82), (-26, 102), (-28, 106), (-41, 84)], GRASA)           # grasa por fuera
+    TP([(-36, 82), (-26, 102), (-28, 106), (-38, 90)], GRASA_O)
+    TS([(-24, 70), (-16, 96), (-2, 108)], 1.2, CARNE_O)
+    TS([(-30, 62), (-30, 86)], 2.5, CARNE_L); TS([(-29, 68), (-29, 78)], 1.2, BRILLO)
+    TS([(16, 98), (24, 84)], 1, BRILLO)
+    TS([(-4, 128), (-4, 136)], 1.2, CARNE_O)
 
 
 PIEZAS = [pieza_costillar, pieza_pierna, pieza_falda, pieza_canal, pieza_paletilla]
@@ -410,49 +429,105 @@ def luz_pieza(x, y):                    # la luz del fondo les da por un lado, y
     return [a * 1.25 + l * 1.05, a + l * .82, a + l * .76]
 
 
-def luz_cerca(x, y):                    # la que roza la cara: casi sin luz, solo un borde
-    l = lamp(x, y, 60, 40, 80) * 1.0
-    a = .3
-    return [a * 1.3 + l * 1.05, a + l * .7, a + l * .64]
+def carne_cerca():                      # paso 8: la tercera pieza, pegada a la cara. Solo carne, grasa y lo mojado
+    R(0, 0, W, H, CARNE)
+    xs = list(range(-8, W + 9, 4))
+    def banda(f, grosor, c):
+        P([[x, f(x) - grosor(x) / 2] for x in xs] + [[x, f(x) + grosor(x) / 2] for x in reversed(xs)], c)
+    fibra = lambda k: (lambda x: 12 + k * 27 + 15 * math.sin(x / 58 + k * .9) + 5 * math.sin(x / 21 + k))
+    for k in range(-1, 8):              # los musculos: bandas que se curvan
+        banda(fibra(k), lambda x: 15, (CARNE_L, CARNE, CARNE_O, CARNE)[k % 4])
+        banda(lambda x, k=k: fibra(k)(x) + 9, lambda x: 1.6, CARNE_O)
+    v1 = lambda x: 50 + 24 * math.sin(x / 66 + .5) + 6 * math.sin(x / 23)
+    v2 = lambda x: 126 + 20 * math.sin(x / 84 + 2.1) - x * .05
+    v3 = lambda x: 92 + 10 * math.sin(x / 40 + 1) + (x - 160) * .1
+    for f, gr in ((v1, lambda x: 9 + 4 * math.sin(x / 37)), (v2, lambda x: 12 + 5 * math.sin(x / 49 + 1)), (v3, lambda x: max(0, 4 + 3 * math.sin(x / 30)))):
+        banda(lambda x: f(x) + 1.5, gr, GRASA_O)                    # las vetas de grasa, con su sombra debajo
+        banda(f, lambda x: gr(x) * .8, GRASA)
+        banda(lambda x: f(x) - gr(x) * .22, lambda x: gr(x) * .22, HUESO)
+    for i in range(26):                 # el veteado: motas de grasa que siguen la fibra
+        x = (i * 67 + 20) % 320
+        k = i % 7
+        y = fibra(k)(x) + (i % 3 - 1) * 4
+        E(x, y, 3 + i % 4, 1, GRASA)
+    for i, (x, rx) in enumerate(((40, 16), (96, 10), (150, 20), (214, 12), (262, 15), (70, 8), (190, 9), (120, 6))):      # brillo humedo
+        f = (v1, v2, fibra(2), fibra(5))[i % 4]
+        E(x, f(x) - 4, rx, 1, BRILLO)
+        if i % 2 == 0:
+            E(x + 3, f(x) - 6, rx * .4, 1, '#ffffff')
+    # desenfoque: nitido en el centro, cada vez mas borroso hacia los bordes
+    g = A.g
+    y, x = np.mgrid[0:H, 0:W]
+    r = np.clip((np.hypot((x - 150) / 170, (y - 84) / 100) - .32) / .55, 0, 1)[..., None]
+    im = Image.fromarray(g.a)
+    poco, mucho = np.asarray(im.filter(ImageFilter.GaussianBlur(2.5)), float), np.asarray(im.filter(ImageFilter.GaussianBlur(7)), float)
+    r1, r2 = np.clip(r * 2, 0, 1), np.clip(r * 2 - 1, 0, 1)
+    g.a = ((g.a * (1 - r1) + poco * r1) * (1 - r2) + mucho * r2).astype(np.uint8)
 
 
-# La mano de ella, desde abajo a la derecha, apartando. mancha 0..4: limpia, dedos, mano, muneca, antebrazo.
-def mano(mancha):
+def luz_cerca(x, y):                    # la que roza la cara: la luz solo llega por un lado, y los bordes se pierden
+    l = lamp(x, y, 96, 58, 110) * 1.0
+    r = np.hypot((x - 160) / 190, (y - 90) / 110)
+    v = np.clip(1.15 - r * r * .95, .12, 1.2)
+    a = .34
+    return [(a * 1.3 + l * 1.0) * v, (a + l * .72) * v, (a + l * .66) * v]
+
+
+# La mano de ella entra desde abajo a la derecha y aparta la pieza.
+MANO = (262, 128, 30)                   # muneca en pantalla y giro
+
+
+def mano(mancha, palma=False):
+    """La mano en su sitio (ver poner): la muneca en (0,0) y los dedos hacia arriba. Es la derecha vista por el dorso,
+    asi que el pulgar queda a la izquierda. mancha 0..4: limpia, yemas, dedos, hasta la muneca, antebrazo."""
+    cd = MANCHA if mancha >= 2 else PIEL
+    cdo = MANCHA_O if mancha >= 2 else PIEL_O
+    cp = MANCHA if mancha >= 3 else PIEL
+    cpo = MANCHA_O if mancha >= 3 else PIEL_O
     # antebrazo
-    P([[318, 180], [282, 180], [236, 124], [250, 110], [320, 150]], PIEL)
-    P([[318, 180], [300, 180], [246, 118], [250, 110], [320, 150]], PIEL_O)
-    # dorso
-    P([[236, 124], [222, 104], [224, 86], [238, 78], [254, 86], [258, 104], [250, 114]], PIEL)
-    P([[250, 114], [258, 104], [254, 86], [248, 84], [250, 100], [244, 116]], PIEL_O)
-    # dedos, hacia arriba y a la izquierda
-    dedos = (([222, 104], [208, 80], 5), ([226, 90], [216, 62], 5.5), ([234, 82], [230, 54], 5.5), ([244, 80], [245, 58], 5))
-    for (x0, y0), (x1, y1), g in dedos:
-        P([[x0 - g / 2, y0], [x1 - g / 2 + 1, y1], [x1 + g / 2 - 1, y1 - 1], [x0 + g / 2, y0 - 2]], PIEL)
-        P([[x0 + g / 2 - 2, y0 - 1], [x1 + g / 2 - 2, y1], [x1 + g / 2 - 1, y1 - 1], [x0 + g / 2, y0 - 2]], PIEL_O)
-        E((x0 + x1) / 2, (y0 + y1) / 2 - 1, g / 2 - .5, 1, PIEL_O)                # el nudillo
-        R(x1 - 1, y1 - 1, 3, 2, PIEL_L)                                           # la una
-    P([[254, 96], [266, 84], [270, 70], [264, 68], [258, 80], [252, 86]], PIEL)   # pulgar
-    if mancha >= 1:                     # las yemas
-        for (x0, y0), (x1, y1), g in dedos:
-            fx, fy = x1 + (x0 - x1) * .38, y1 + (y0 - y1) * .38
-            P([[fx - g / 2, fy], [x1 - g / 2 + 1, y1], [x1 + g / 2 - 1, y1 - 1], [fx + g / 2, fy - 1]], MANCHA)
-    if mancha >= 2:                     # los dedos enteros y medio dorso
-        for (x0, y0), (x1, y1), g in dedos:
-            P([[x0 - g / 2, y0], [x1 - g / 2 + 1, y1], [x1 + g / 2 - 1, y1 - 1], [x0 + g / 2, y0 - 2]], MANCHA)
-            R(x1, y1 + 4, 1, 5, MANCHA_L)
-        P([[222, 104], [224, 86], [238, 78], [254, 86], [250, 96], [238, 92], [230, 104]], MANCHA)
-        P([[264, 68], [270, 70], [267, 80], [260, 78]], MANCHA)
-    if mancha >= 3:                     # hasta la muneca, y un hilo que baja
-        P([[236, 124], [222, 104], [224, 86], [238, 78], [254, 86], [258, 104], [250, 114]], MANCHA)
-        P([[250, 114], [258, 104], [254, 86], [248, 84], [250, 100], [244, 116]], MANCHA_O)
-        P([[254, 96], [266, 84], [270, 70], [264, 68], [258, 80], [252, 86]], MANCHA)
-        P([[240, 122], [246, 118], [262, 140], [258, 146]], MANCHA)
-        R(232, 92, 2, 7, MANCHA_L); R(242, 88, 1, 5, BRILLO)
-    if mancha >= 4:                     # el antebrazo
-        P([[282, 180], [236, 124], [250, 110], [300, 140], [296, 152], [306, 170], [300, 180]], MANCHA)
-        P([[300, 180], [262, 138], [268, 134], [306, 170]], MANCHA_O)
-        P([[300, 140], [320, 152], [320, 160], [304, 152]], MANCHA)
-        R(262, 132, 2, 9, MANCHA_L); R(276, 150, 1, 6, BRILLO)
+    TP([(-9, 0), (9, 0), (12, 120), (-12, 120)], PIEL)
+    TP([(4, 0), (9, 0), (12, 120), (6, 120)], PIEL_O)
+    if mancha >= 4:
+        TP([(-9, 0), (9, 0), (10, 34), (7, 52), (9, 70), (3, 62), (0, 84), (-5, 58), (-10, 44)], MANCHA)
+        TP([(4, 0), (9, 0), (10, 34), (7, 52), (5, 30)], MANCHA_O)
+        TS([(0, 84), (0, 100)], 1.6, MANCHA); TS([(-6, 58), (-7, 76)], 1.4, MANCHA); TS([(-3, 12), (-3, 30)], 1, MANCHA_L)
+    elif mancha == 3:
+        TP([(-9, 0), (9, 0), (9, 8), (4, 14), (0, 9), (-5, 16), (-9, 8)], MANCHA); TS([(4, 14), (5, 30)], 1.4, MANCHA)
+    # pulgar, a la izquierda: dos falanges y la yema
+    TP([(-12, -4), (-13, -20), (-22, -31), (-28, -27), (-21, -12), (-14, 2)], cp)
+    TP([(-22, -31), (-27, -43), (-33, -40), (-28, -27)], cd); TE(-30, -42, 3.2, 3.2, cd)
+    TS([(-22, -30), (-28, -27)], 1, cpo)
+    # dorso: se ensancha hacia los nudillos
+    TP([(-10, 2), (-13, -18), (-13, -34), (-9, -40), (12, -39), (15, -32), (14, -14), (10, 2)], cp)
+    TP([(10, 2), (14, -14), (15, -32), (12, -39), (9, -38), (11, -16), (7, 2)], cpo)
+    # dedos: indice, corazon, anular y menique. Nacen de la palma, con su grosor
+    dedos = ((-9.5, -13, 31, 6.6), (-2.5, -3.5, 35, 6.8), (4.5, 6, 32, 6.4), (11, 15, 24, 5.4))
+    for bx, px_, largo, g in dedos:
+        by, py_ = -34, -38 - largo
+        mx_, my_ = (bx + px_) / 2, (by + py_) / 2 - 2
+        TP([(bx - g / 2, by), (mx_ - g / 2, my_), (px_ - g / 2 + .6, py_), (px_ + g / 2 - .6, py_), (mx_ + g / 2, my_), (bx + g / 2, by)], cd)
+        TE(px_, py_, g / 2 - .4, g / 2 - .4, cd)                                    # la yema, redonda
+        TP([(bx + g / 2 - 1.6, by), (mx_ + g / 2 - 1.6, my_), (px_ + g / 2 - 2, py_), (px_ + g / 2 - .6, py_), (mx_ + g / 2, my_), (bx + g / 2, by)], cdo)
+        if mancha < 2 and not palma:
+            TS([(mx_ - g / 2 + 1, my_), (mx_ + g / 2 - 1, my_)], 1, cdo)            # el nudillo de en medio
+        if not palma:
+            if mancha < 3:
+                TE(bx, -38, g / 2, 2.4, PIEL_L if mancha < 2 else MANCHA_L)         # los nudillos
+            if mancha < 2:
+                TP([(px_ - 1.8, py_ - 2.5), (px_ + 1.8, py_ - 2.5), (px_ + 1.8, py_ + 1), (px_ - 1.8, py_ + 1)], PIEL_L)     # la una
+        if mancha == 1:                 # solo las yemas
+            TP([(mx_ - g / 2, my_ - 5), (px_ - g / 2 + .6, py_), (px_ + g / 2 - .6, py_), (mx_ + g / 2, my_ - 6)], MANCHA)
+            TE(px_, py_, g / 2 - .4, g / 2 - .4, MANCHA)
+    if not palma and mancha < 3:
+        for bx, _, _, _ in dedos:       # los tendones
+            TS([(bx, -34), (bx * .45, -10)], .8, cpo)
+    if mancha == 2:                     # media mano: el borde de la mancha baja entre los nudillos
+        TP([(-13, -34), (-9, -40), (12, -39), (15, -32), (14, -24), (8, -20), (3, -27), (-3, -19), (-9, -26), (-13, -22)], MANCHA)
+        TS([(-3, -19), (-3, -10)], 1.2, MANCHA)
+    if mancha >= 2:                     # brillo de mojado
+        TS([(-11, -60), (-10, -50)], 1, MANCHA_L); TS([(-4, -66), (-3.6, -54)], 1, MANCHA_L)
+    if mancha >= 3:
+        TS([(-8, -30), (-9, -14)], 1.4, MANCHA_L); TS([(2, -30), (2, -24)], 1, BRILLO)
 
 
 # ===================== el claro =====================
@@ -551,35 +626,31 @@ def escondite():
         P([[x, y], [x + 8, y - 5], [x + 14, y + 2], [x + 5, y + 5]], '#184020' if i % 3 else '#143018')
 
 
-def manos():                            # se mira: empapada entera. Ninguna herida: no es suya
+def manos():                            # se mira: empapada entera. Ninguna herida: lo que la mancha viene de fuera
+    g = A.g
     P([[40, 180], [58, 122], [100, 102], [160, 98], [220, 102], [262, 122], [280, 180]], CAMISON)       # el camison, sobre las rodillas
     P([[40, 180], [58, 122], [100, 102], [112, 102], [80, 128], [66, 180]], CAMISON_O)
-    for x in (92, 228):
-        R(x, 126, 1, 54, CAMISON_O)                                  # pliegues
-    # lo empapado: baja por el centro y se abre. La tela se pega
-    P([[118, 100], [160, 98], [204, 101], [222, 132], [214, 180], [104, 180], [100, 134]], MANCHA)
-    P([[132, 108], [160, 104], [190, 108], [198, 150], [186, 180], [130, 180], [122, 146]], MANCHA_O)
-    for x, y, h in ((102, 140, 26), (220, 136, 30), (112, 160, 20), (208, 158, 22)):
-        R(x, y, 2, h, MANCHA)
-    for x, y in ((84, 150), (238, 144), (76, 168), (246, 166), (90, 128), (232, 124)):
-        R(x, y, 2, 2, MANCHA)                                        # salpicado en lo que queda blanco
-    R(140, 126, 1, 30, MANCHA_L); R(176, 130, 1, 24, MANCHA_L); R(158, 140, 2, 12, BRILLO)
-    for d in (-1, 1):                   # las dos manos, palmas arriba, sobre lo blanco
-        cx = 160 + d * 70
-        f = lambda pts: [[cx + d * x, y] for x, y in pts]
-        P(f([(52, 180), (26, 180), (-6, 122), (14, 112), (36, 144)]), MANCHA)                 # antebrazo
-        P(f([(52, 180), (42, 180), (8, 116), (14, 112), (36, 144)]), MANCHA_O)
-        P(f([(-19, 120), (-17, 96), (-6, 88), (12, 90), (19, 104), (16, 120), (0, 127)]), MANCHA)          # palma
-        P(f([(-12, 112), (-4, 104), (8, 108), (6, 118), (-6, 120)]), MANCHA_O)
-        for k, (x0, x1, y1, g) in enumerate(((-14, -20, 66, 5), (-7, -9, 58, 5.5), (1, 2, 56, 5.5), (9, 12, 62, 5))):
-            P(f([(x0 - g / 2, 96), (x1 - g / 2 + 1, y1), (x1 + g / 2 - 1, y1), (x0 + g / 2, 94)]), MANCHA)
-            P(f([(x0 + g / 2 - 1.5, 95), (x1 + g / 2 - 2, y1 + 1), (x1 + g / 2 - 1, y1), (x0 + g / 2, 94)]), MANCHA_O)
-            R(cx + d * x1 - 1, y1 + 3, 2, 2, PIEL_O)                 # una yema donde aun se ve la piel
-            R(cx + d * x1 - 1, y1 + 12, 1, 6, MANCHA_L)
-        P(f([(17, 106), (29, 92), (31, 78), (25, 76), (21, 90), (13, 98)]), MANCHA)           # pulgar
-        R(cx - d * 4 - 1, 100, 3, 1, BRILLO); R(cx + d * 3, 110, 2, 1, MANCHA_L)
-        for k, x in enumerate((-12, 2, 14)):
-            R(cx + d * x, 128 + k * 4, 1, 6 + k * 3, MANCHA)        # gotea sobre el camison
+    y, x = np.mgrid[0:H, 0:W]
+    onda = (ruido(5, 3, 5) - .5) * 26                                # los pliegues no caen rectos
+    pliegue = .5 + .5 * np.sin((x + onda) / 6.5)
+    tela = g.m & (y > 96) if g.rec else (y > 96)
+    g.a[tela & (pliegue < .16) & (g.a[..., 0] > 200)] = hexc(CAMISON_O)
+    # la mancha: empapa desde arriba y baja por los pliegues, mas lejos por unos que por otros
+    n = ruido(34, 4, 77) * .65 + ruido(9, 6, 78) * .35
+    f = n * 1.0 + (1 - np.abs(x - 160) / 104) * .75 + (1 - (y - 98) / 150) * .3 + (.5 - pliegue) * .12 - .08
+    g.a[tela & (f > 1.02)] = hexc(MANCHA)
+    g.a[tela & (f > 1.2) & (pliegue < .3)] = hexc(MANCHA_O)          # donde mas ha calado, en el fondo de los pliegues
+    g.a[tela & (f > 1.3) & (pliegue > .96) & (ruido(40, 20, 3) > .6)] = hexc(MANCHA_L)   # algun brillo de tela mojada
+    g.a[tela & (f > .93) & (f <= 1.02) & (bayer() > .55)] = hexc(MANCHA)        # el borde, que aun se extiende
+    for x0, y0 in ((84, 150), (238, 144), (76, 168), (246, 166), (92, 126), (230, 124), (70, 140), (252, 150)):
+        R(x0, y0, 2, 2, MANCHA)                                      # salpicado en lo que queda blanco
+    for d in (-1, 1):                   # las dos manos, palmas arriba: enteras, lisas, cubiertas
+        poner(160 + d * 68, 128, -8 * d, 1.2, None, -d)
+        mano(4, palma=True)
+        TS([(-6, -24), (2, -18), (9, -22)], .9, MANCHA_L); TS([(-8, -12), (0, -8)], .9, MANCHA_L)     # las lineas de la palma, mas claras
+        TS([(-2, -30), (-1, -26)], 1.2, BRILLO)
+        for k, bx in enumerate((-11, -1, 9)):
+            TS([(bx, 4 + k * 3), (bx, 12 + k * 6)], 1, MANCHA)      # gotea de la mano al camison
 
 
 def luz_escondite(x, y):
@@ -719,8 +790,12 @@ def main():
 
     # ---- granero por fuera ----
     fondo('granero', render(fachada, luz_fachada)[0])
-    for nom, f in (('puerta_granero', hojas_granero), ('puerta_cocina', hoja_cocina), ('luz_bajo_puerta', rendija)):
+    for nom, f in (('puerta_granero', hojas_granero), ('luz_bajo_puerta', rendija)):
         a, m = render(fachada, luz_fachada, extra=f)
+        sprite(nom, a, m)
+    fondo('granero_cocina', render(fachada, luz_fachada_cocina)[0])
+    for nom, f in (('puerta_cocina', hoja_cocina), ('luz_bajo_puerta_cocina', rendija_cocina)):
+        a, m = render(fachada, luz_fachada_cocina, extra=f)
         sprite(nom, a, m)
 
     # ---- dentro ----
@@ -737,12 +812,12 @@ def main():
             a, m = render(negro, luz_pieza, extra=una)
             sprite('pieza_%d_%s%s' % (i + 1, nom, suf), a, m)
 
-    def cerca():
-        poner(150, -196, 3, 5.6); pieza_falda(detalle=True)
-    fondo('pieza_3_en_la_cara', render(negro, luz_cerca, 30, extra=cerca)[0])
+    fondo('pieza_3_en_la_cara', render(carne_cerca, luz_cerca, 30)[0])
 
     for k in range(5):
-        a, m = render(negro, luz_pieza, extra=lambda: mano(k))
+        def una_mano():
+            poner(MANO[0], MANO[1], MANO[2]); mano(k)
+        a, m = render(negro, luz_pieza, extra=una_mano)
         sprite('mano_%d' % k, a, m)
 
     # ---- claro ----
@@ -767,10 +842,11 @@ def main():
         entero('sombra_%d' % k, a, m)
 
     # ---- maquetas de los catorce pasos ----
+    PIES_X = [q for q in A.POS if q[0] == 'pies_2'][0][3]         # ante el arbol, los pies van mas abajo: no le tapan el pie
     pz = lambda i, suf='': 'pieza_%d_%s%s' % (i, NOMBRES[i - 1], suf)
     M = []
     M.append(maqueta('01_bosque', ['bosque', 'pies_1'], 'Hay un bosque. No hay nadie. Llevo la ropa de estar en casa.'))
-    M.append(maqueta('02_arbol', ['bosque_arbol', 'arbol_hojas_2', 'pies_2'], 'Un árbol partido en dos. Sigue vivo por un lado.'))
+    M.append(maqueta('02_arbol', ['bosque_arbol', 'arbol_hojas_2', ('pies_2', PIES_X, 162)], 'Un árbol partido en dos. Sigue vivo por un lado.'))
     M.append(maqueta('03_troncos', ['troncos_2'], 'Quiero volver, pero el camino solo está delante.'))
     M.append(maqueta('04_puerta', ['granero', 'puerta_granero', 'luz_bajo_puerta'], 'Hay luz. Pienso que habrá alguien. Pienso que hará calor.'))
     M.append(maqueta('05_dentro', ['dentro', 'vaho_2'], 'Hace calor.'))
@@ -783,7 +859,7 @@ def main():
     M.append(maqueta('12_manos', ['escondite', 'manos'], 'Me escondo. Estoy manchada entera y no es mía.'))
     M.append(maqueta('13_charco', ['suelo_charco', 'charco_1'], 'Hay una cara en el charco. La conozco. No la había visto nunca.'))
     M.append(maqueta('14_charco', ['suelo_charco', 'charco_3'], 'Sigo masticando.'))
-    sm = [maqueta('sombra_%d' % k, ['bosque_arbol', 'arbol_hojas_2', 'pies_2', 'sombra_%d' % k], '') for k in (1, 2, 3, 4)]
+    sm = [maqueta('sombra_%d' % k, ['bosque_arbol', 'arbol_hojas_2', ('pies_2', PIES_X, 162), 'sombra_%d' % k], '') for k in (1, 2, 3, 4)]
     sm.append(maqueta('sombra_dentro', ['dentro', pz(4), 'vaho_2', 'sombra_3'], ''))
     sm.append(maqueta('sombra_claro', ['claro', 'sombra_2'], ''))
 
@@ -795,7 +871,7 @@ def main():
     A.hoja('5_sombra', [('nivel %d' % (k + 1), m) for k, m in enumerate(sm[:4])] + [('dentro, nivel 3', sm[4]), ('claro, nivel 2', sm[5])], 3, 2, (320, 180))
     reuso = [('1.3: arbol', maqueta('r_arbol_2', ['bosque_arbol', 'arbol_hojas_2'], '')), ('1.5: menos hojas', maqueta('r_arbol_1', ['bosque_arbol', 'arbol_hojas_1'], '')),
              ('1.12: ninguna', maqueta('r_arbol_0', ['bosque_arbol', 'arbol_hojas_0'], '')),
-             ('1.3: puerta', M[3]), ('1.5: la de la cocina', maqueta('r_puerta_cocina', ['granero', 'puerta_cocina', 'luz_bajo_puerta'], '')),
+             ('1.3: puerta', M[3]), ('1.5: la de la cocina', maqueta('r_puerta_cocina', ['granero_cocina', 'puerta_cocina', 'luz_bajo_puerta_cocina'], '')),
              ('1.5 y 1.12: las piezas giran', S['m_x_pieza_3'].crop((0, 0, 320, 180))),
              ('1.3: charco', M[12]), ('1.5: mas cerca', maqueta('r_charco_cerca', ['suelo_charco', 'charco_cerca_2'], '')),
              ('cuando se va', maqueta('r_charco_vacio', ['suelo_charco', 'charco_vacio_2'], ''))]

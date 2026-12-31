@@ -9,6 +9,8 @@
 #define SALA_PASILLO 8
 // 1.3 Pesadilla: el granero
 #define SALA_GRANERO 9
+// 1.1 Una esposa sin nada especial: la cocina, de noche. Aqui empieza la partida.
+#define SALA_ESPOSA 10
 
 // En todas las habitaciones el hotspot 1 es la puerta: se cruza con un clic, sin verbo.
 #define HOTSPOT_PUERTA 1
