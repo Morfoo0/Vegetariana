@@ -7,3 +7,5 @@ Compiled/
 _Debug/
 AudioCache/
 nul
+
+__pycache__/

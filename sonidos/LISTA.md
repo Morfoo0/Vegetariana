@@ -74,3 +74,38 @@ Los genera `generar_sonidos.py` (Python con numpy; semilla fija, siempre salen i
 ## Para conectarlos
 
 Cuando estén importados en AGS, dime con qué nombre quedó cada clip. Entonces los conecto en `room5` a `room8` y en `Interfaz.asc`, y quito las acotaciones escritas de `Textos.asc`.
+
+---
+
+# Sonidos de la escena 1.3 (pesadilla: el granero)
+
+Salen de `generar_sonidos_1_3.py`. Mismo formato: mono, 44100 Hz, 16 bits, semilla fija. Todos llevan la energía entre 250 y 5000 Hz, para que se oigan en altavoces pequeños.
+
+| Archivo | Dura | Qué es |
+|---|---|---|
+| `pasos_nieve.wav` | 1,5 s | Dos pasos descalzos en la nieve: la costra cruje y cede |
+| `pasos_mojados.wav` | 1,6 s | Dos pasos en un charco, con el pie que se despega |
+| `goteo_1.wav` | 1,7 s | Una gota, lejos: casi todo eco |
+| `goteo_2.wav` | 1,3 s | Una gota, dentro del granero |
+| `goteo_3.wav` | 0,9 s | Una gota, cerca |
+| `goteo_4.wav` | 0,7 s | Una gota, encima: seca, con cuerpo, y salpica |
+| `roce_carne.wav` | 0,95 s | El peso de la pieza, el roce húmedo y el gancho arriba |
+| `vaho_granero.wav` | 5,0 s | Bucle. Aire caliente que respira |
+| `masticar.wav` | 2,6 s | Cinco bocados sin compás, muy cerca. Empieza y acaba en silencio: se puede repetir |
+| `risas_lejanas.wav` | 5,0 s | Varias personas riendo, lejos |
+| `bolsa_plastico.wav` | 1,5 s | Dos gestos con una bolsa de plástico |
+
+## Qué suena en cada momento
+
+- **Al avanzar, pasos 1 a 4 (bosque):** `pasos_nieve`, una vez por avance.
+- **Al avanzar, pasos 5 a 10 (granero):** `pasos_ella` de la 1.2 (descalza sobre madera).
+- **Si se para:** el goteo, una gota cada dos segundos más o menos. Nivel 1 `goteo_1`, nivel 2 `goteo_2`, nivel 3 `goteo_3`, nivel 4 `goteo_4`. Sustituye a «(Algo gotea, detrás.)», «(El goteo, más cerca.)» y «(El goteo, encima.)».
+- **Si intenta retroceder:** `pasos_mojados`. Sustituye a «(Pasos mojados. El camino no se mueve.)».
+- **Paso 4, la puerta:** silencio, solo los pasos.
+- **Paso 5, entra:** empieza `vaho_granero` en bucle y `goteo_2` suelto. Sustituye a «(Gotea. Muy cerca.)».
+- **Pasos 6 a 10, cada pieza:** `roce_carne` al apartarla. En la segunda suena otra vez cuando vuelve a su sitio; en la tercera, más alto, mientras tapa la pantalla.
+- **Paso 10:** entra `masticar`, bajo, en bucle. Sustituye a «(Alguien mastica.)».
+- **Paso 11, el claro:** corta `vaho_granero`. `risas_lejanas` en bucle; `masticar` sigue debajo. Sustituye a «(Risas.)».
+- **Pasos 12 y 13:** siguen las risas y `masticar`.
+- **Paso 14:** las risas se cortan en seco; queda `masticar`, más alto. Sustituye a «(Las risas paran. Alguien mastica.)».
+- **Corte a negro:** `masticar` sigue un momento («(Sigue masticando.)») y después `bolsa_plastico` («(El roce de una bolsa de plástico.)»), que ya es la mañana de la 1.4.

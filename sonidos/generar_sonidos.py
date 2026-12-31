@@ -9,6 +9,7 @@ import numpy as np
 SR = 44100
 AQUI = os.path.dirname(os.path.abspath(__file__))
 rng = np.random.default_rng(1204)
+rng2 = np.random.default_rng(1205)      # ruido anadido despues: asi los demas sonidos no cambian
 
 
 def t(seg):
@@ -62,12 +63,18 @@ def guardar(nombre, x, pico):
 # --- Zumbido de la nevera: bucle de 4 s que empalma sin salto -------------------------------
 def nevera_zumbido():
     x = t(4.0)
-    # El compresor: 50 Hz y armonicos (ciclos enteros en 4 s), con un batido muy lento.
-    z = np.sin(2 * np.pi * 50 * x) + .55 * np.sin(2 * np.pi * 100 * x + .7) + .3 * np.sin(2 * np.pi * 150 * x + 1.9)
-    z += .12 * np.sin(2 * np.pi * 299.5 * x) + .08 * np.sin(2 * np.pi * 350 * x)
-    z *= 1 + .08 * np.sin(2 * np.pi * .5 * x)
-    # El aire del ventilador: ruido filtrado de forma circular.
-    z += 1.6 * filtro(ruido(len(x)), 180, 900, circular=True) / .05 * .012
+    # El compresor: 50 Hz y sus armonicos (ciclos enteros en 4 s, para que el bucle empalme).
+    z = np.sin(2 * np.pi * 50 * x) + .55 * np.sin(2 * np.pi * 100 * x + .7)
+    # Lo que se oye en altavoces pequenos: los armonicos de 150 a 600 Hz, cada uno con su fase y un batido lento.
+    medios = ((150, .50, 1.9, .5), (200, .42, .3, .75), (250, .34, 2.6, .25), (300, .30, 1.1, 1.0), (350, .24, 4.0, .5),
+              (400, .20, .9, 1.25), (450, .15, 3.3, .75), (500, .12, 5.1, .25), (550, .09, 2.2, 1.5), (600, .07, .6, 1.0))
+    for frec, amp, fase, batido in medios:
+        z += 1.4 * amp * np.sin(2 * np.pi * frec * x + fase) * (1 + .25 * np.sin(2 * np.pi * batido * x + fase))
+    z *= 1 + .06 * np.sin(2 * np.pi * .5 * x)
+    # El aire del ventilador y el siseo del gas: ruido filtrado de forma circular.
+    aire = filtro(ruido(len(x)), 250, 2200, circular=True)
+    siseo = filtro(rng2.standard_normal(len(x)), 2500, 7000, circular=True)
+    z += .55 * aire / np.std(aire) * .35 + .12 * siseo / np.std(siseo) * (1 + .3 * np.sin(2 * np.pi * .25 * x))
     return z
 
 
@@ -181,8 +188,12 @@ def corte_seco():
     z[:int(SR * .02)] *= np.linspace(0, 1, int(SR * .02))
     poner(pista, z, 0)
     n = int(SR * .03)
-    chasquido = filtro(ruido(n), 150, 3000) / .3 * env(n, .0003, .004)          # el rele al saltar
+    chasquido = filtro(ruido(n), 400, 5000) / .3 * env(n, .0003, .004)          # el rele al saltar
     poner(pista, chasquido, .3, 1.4)
+    # La carcasa resuena un instante al pararse el motor: se oye aunque el altavoz no de graves.
+    m = int(SR * .18)
+    y = np.arange(m) / SR
+    poner(pista, (np.sin(2 * np.pi * 320 * y) + .6 * np.sin(2 * np.pi * 510 * y)) * env(m, .001, .03), .3, .5)
     return pista
 
 
