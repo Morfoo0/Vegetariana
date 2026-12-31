@@ -7,6 +7,8 @@
 #define SALA_DESAYUNO 6
 #define SALA_DORMITORIO 7
 #define SALA_PASILLO 8
+// 1.3 Pesadilla: el granero
+#define SALA_GRANERO 9
 
 // En todas las habitaciones el hotspot 1 es la puerta: se cruza con un clic, sin verbo.
 #define HOTSPOT_PUERTA 1

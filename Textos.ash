@@ -18,7 +18,19 @@ enum TextoSonido {
   SON_RESPIRA,
   SON_RESPIRA_DETRAS,
   SON_GOTEO,
-  SON_FIN
+  // 1.3 El granero
+  SON_GOTEO_DENTRO,
+  SON_GOTEO_CERCA,
+  SON_GOTEO_MAS_CERCA,
+  SON_GOTEO_ENCIMA,
+  SON_PASOS_MOJADOS,
+  SON_MASTICAR,
+  SON_RISAS,
+  SON_SOLO_MASTICAR,
+  SON_SIGUE_MASTICANDO,
+  SON_BOLSA,
+  // Paso sin sonido propio.
+  SON_NADA
 };
 
 import String Linea(Character *quien, int numero);

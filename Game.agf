@@ -708,6 +708,10 @@
             <Description xml:space="preserve">1.2 La nevera: el pasillo</Description>
             <Number>8</Number>
           </UnloadedRoom>
+          <UnloadedRoom>
+            <Description xml:space="preserve">1.3 Pesadilla: el granero</Description>
+            <Number>9</Number>
+          </UnloadedRoom>
         </UnloadedRooms>
       </UnloadedRoomFolder>
     </Rooms>
@@ -1682,7 +1686,7 @@
                 <PaddingY>0</PaddingY>
                 <ShowBorder>False</ShowBorder>
                 <SolidBackground>False</SolidBackground>
-                <Text xml:space="preserve">Vegetariana (prueba gris)</Text>
+                <Text>Vegetariana</Text>
                 <TextAlignment>TopCenter</TextAlignment>
                 <TextColor>61176</TextColor>
                 <TextOutlineColor>0</TextOutlineColor>
@@ -7703,6 +7707,30 @@
                 <Author />
                 <Version />
                 <Key>1736736589</Key>
+                <IsHeader>False</IsHeader>
+              </Script>
+            </ScriptAndHeader_Script>
+          </ScriptAndHeader>
+          <ScriptAndHeader>
+            <ScriptAndHeader_Header>
+              <Script>
+                <FileName>Pesadilla.ash</FileName>
+                <Name />
+                <Description />
+                <Author />
+                <Version />
+                <Key>1911920087</Key>
+                <IsHeader>True</IsHeader>
+              </Script>
+            </ScriptAndHeader_Header>
+            <ScriptAndHeader_Script>
+              <Script>
+                <FileName>Pesadilla.asc</FileName>
+                <Name />
+                <Description />
+                <Author />
+                <Version />
+                <Key>1911920087</Key>
                 <IsHeader>False</IsHeader>
               </Script>
             </ScriptAndHeader_Script>

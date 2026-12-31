@@ -801,6 +801,13 @@ def main():
     S['marido_sentado_dia'] = celda('marido_sentado_dia', a, m, 128, 111, 164, 180)
     # ---- interfaz ----
     caras = {n: guardar('interfaz', 'retrato_' + n, retrato(b)) for n, b in (('juzga', -4), ('duda', 0), ('mira', 2), ('ve', 5))}
+    # La barra de tiempo, llena, y la marca de «continua con un clic» de la narracion.
+    guardar('interfaz', 'barra', Image.new('RGBA', (312, 6), tuple(hexc(UI['meat'])) + (255,)))
+    marca = Image.new('RGBA', (9, 5), (0, 0, 0, 0))
+    for fila in range(5):
+        for col in range(fila, 9 - fila):
+            marca.putpixel((col, fila), tuple(hexc(UI['dim'])) + (255,))
+    guardar('interfaz', 'sigue', marca)
     with open(os.path.join(SALIDA, 'interfaz', 'colores.txt'), 'w', encoding='utf-8') as f:
         f.write('Colores de la interfaz del demo. El numero es el que pide AGS (RGB565).\n')
         usos = dict(ground='fondo del menu', panel='panel y botones', deep='huecos, casillas vacias', edge='bordes y verbos apagados',
