@@ -1,0 +1,13 @@
+Colores de la interfaz del demo. El numero es el que pide AGS (RGB565).
+ground   #1c0b10   6210  fondo del menu
+panel    #3a1219  14467  panel y botones
+deep     #260b11   8258  huecos, casillas vacias
+edge     #6d2a30  26950  bordes y verbos apagados
+bone     #ecdfc4  61176  texto, casilla central, verbo elegido
+dim      #c39c8c  50417  linea de accion, Juzgas y Ves
+meat     #d8443c  55847  barra de tiempo, casillas de Juzgas
+leaf     #a9bf5a  44523  casillas de Ves
+tragar   #f08070  62478  texto de Tragar
+voz      #f3a090  62738  la voz razonable
+ella     #d5e39a  55059  Yeong-hye
+elegido  #2a0c12  10338  texto del verbo elegido
