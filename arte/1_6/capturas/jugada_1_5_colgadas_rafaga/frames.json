@@ -1,0 +1,34 @@
+{
+  "everyN": 16,
+  "elapsedMs": 1206,
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame-000.png",
+      "ms": 7,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 1,
+      "file": "frame-001.png",
+      "ms": 409,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 2,
+      "file": "frame-002.png",
+      "ms": 807,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 3,
+      "file": "frame-003.png",
+      "ms": 1206,
+      "width": 320,
+      "height": 240
+    }
+  ]
+}

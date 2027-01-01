@@ -15,6 +15,8 @@
 #define SALA_CARNE 11
 // 1.5 Pesadilla: la cara
 #define SALA_CARA 12
+// 1.6 Los meses: la misma cocina en tres visitas
+#define SALA_MESES 13
 
 // En todas las habitaciones el hotspot 1 es la puerta: se cruza con un clic, sin verbo.
 #define HOTSPOT_PUERTA 1

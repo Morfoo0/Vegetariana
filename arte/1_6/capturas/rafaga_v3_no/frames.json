@@ -1,0 +1,62 @@
+{
+  "everyN": 8,
+  "elapsedMs": 1405,
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame-000.png",
+      "ms": 7,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 1,
+      "file": "frame-001.png",
+      "ms": 180,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 2,
+      "file": "frame-002.png",
+      "ms": 380,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 3,
+      "file": "frame-003.png",
+      "ms": 580,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 4,
+      "file": "frame-004.png",
+      "ms": 780,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 5,
+      "file": "frame-005.png",
+      "ms": 979,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 6,
+      "file": "frame-006.png",
+      "ms": 1205,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 7,
+      "file": "frame-007.png",
+      "ms": 1405,
+      "width": 320,
+      "height": 240
+    }
+  ]
+}

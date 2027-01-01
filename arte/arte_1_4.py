@@ -51,20 +51,20 @@ def telefono():                     # inalambrico, en su base, sobre la encimera
         R(87, yy, 1, 1, '#a8a3a6'); R(89, yy, 1, 1, '#a8a3a6')
 
 
-def bolsa(x, y, w, h, k=0):         # x centro, y base. Negra, atada y llena: abulta como alguien encogido
+def bolsa(x, y, w, h, k=0, s=1):    # x centro, y base. Negra, atada y llena: abulta como alguien encogido. s=-1: vuelta del reves
     E(x, y - h * .46, w / 2, h * .48, NEGRO_B)
-    E(x - w * .2, y - h * .3, w * .34, h * .3, NEGRO_B); E(x + w * .22, y - h * .27, w * .32, h * .28, NEGRO_B)
+    E(x - s * w * .2, y - h * .3, w * .34, h * .3, NEGRO_B); E(x + s * w * .22, y - h * .27, w * .32, h * .28, NEGRO_B)
     R(x - w * .42, y - 2, w * .84, 2, '#120d16')
     # el nudo: dos orejas
-    P([[x - 2, y - h * .9], [x + 2, y - h * .9], [x + 6, y - h - 5 + k], [x + 1, y - h - 1], [x - 5, y - h - 6 - k]], NEGRO_B)
+    P([[x - 2, y - h * .9], [x + 2, y - h * .9], [x + s * 6, y - h - 5 + k], [x + s, y - h - 1], [x - s * 5, y - h - 6 - k]], NEGRO_B)
     R(x - 1, y - h * .9 - 2, 3, 2, '#120d16')
     # el plastico brilla y hace arrugas
-    linea([[x - w * .3, y - h * .62], [x - w * .18, y - h * .8], [x - w * .04, y - h * .86]], NEGRO_L)
-    linea([[x - w * .36, y - h * .4], [x - w * .32, y - h * .52]], NEGRO_M)
-    linea([[x + w * .1, y - h * .78], [x + w * .22, y - h * .6], [x + w * .2, y - h * .42]], NEGRO_M)
-    linea([[x - w * .05, y - h * .82], [x - w * .1, y - h * .5], [x - w * .02, y - h * .3]], NEGRO_M)
-    linea([[x + w * .3, y - h * .5], [x + w * .34, y - h * .3]], NEGRO_L)
-    R(x - 4, y - h - 4 - k, 2, 1, NEGRO_L)
+    linea([[x - s * w * .3, y - h * .62], [x - s * w * .18, y - h * .8], [x - s * w * .04, y - h * .86]], NEGRO_L)
+    linea([[x - s * w * .36, y - h * .4], [x - s * w * .32, y - h * .52]], NEGRO_M)
+    linea([[x + s * w * .1, y - h * .78], [x + s * w * .22, y - h * .6], [x + s * w * .2, y - h * .42]], NEGRO_M)
+    linea([[x - s * w * .05, y - h * .82], [x - s * w * .1, y - h * .5], [x - s * w * .02, y - h * .3]], NEGRO_M)
+    linea([[x + s * w * .3, y - h * .5], [x + s * w * .34, y - h * .3]], NEGRO_L)
+    R(x - s * 4 - (1 if s < 0 else 0), y - h - 4 - k, 2, 1, NEGRO_L)
 
 
 def bolsa_abierta(x, y):            # la que esta llenando: la boca abierta y, dentro, lo rojo
@@ -308,14 +308,69 @@ def luz_maletin(x, y):
 
 # ===================== el rellano =====================
 
-def rellano(abierto=False, el=True):
+def puerta_vecina(asoma=False):    # la de la vecina, entre la escalera y el ascensor. asoma: entreabierta, con la cadena puesta, y ella mirando
+    R(66, 34, 44, 114, '#5a4032'); R(70, 38, 36, 110, '#8d775f'); R(99, 86, 4, 6, '#e3c98a'); R(81, 60, 14, 3, '#dcbc84')
+    if not asoma:
+        return
+    # la hoja se abre hacia dentro: un hueco oscuro junto al marco, y en el, ella
+    R(70, 38, 15, 110, '#120d16'); R(85, 38, 2, 110, '#5a4032'); R(87, 38, 19, 110, '#7d6852'); R(87, 38, 1, 110, '#94673f')
+    R(99, 86, 4, 6, '#e3c98a'); R(89, 60, 12, 3, '#dcbc84')
+    # la vecina: medio cuerpo en el hueco. Pelo gris recogido, rebeca, una mano en el canto de la puerta
+    R(72, 84, 13, 64, '#6a5a78'); R(72, 84, 4, 64, '#4c4058'); R(76, 96, 1, 52, '#4c4058')          # la rebeca
+    R(80, 120, 5, 28, '#8a8478'); R(72, 140, 13, 8, '#3a3440')                                       # la falda asoma
+    R(76, 79, 6, 6, '#c89a80')                                                                       # el cuello
+    E(78, 70, 6, 8, '#dcaa8a'); R(72, 64, 4, 12, '#120d16')                                          # la cara, media en sombra
+    P([[72, 62], [76, 58], [83, 59], [85, 64], [85, 68], [81, 64], [74, 65], [72, 70]], '#a8a3a6')    # el pelo
+    E(75, 58, 3, 3, '#a8a3a6'); R(73, 60, 2, 1, '#76707a')                                           # el mono
+    R(79, 69, 3, 1, '#2b2029'); R(80, 70, 1, 1, '#08060a'); R(78, 67, 4, 1, '#76707a')              # un ojo, y la ceja
+    R(81, 72, 1, 3, '#b88068'); R(79, 77, 3, 1, '#8a5a4c')                                           # nariz y boca, apretada
+    R(84, 92, 5, 7, '#dcaa8a'); R(84, 94, 5, 1, '#b88068'); R(84, 96, 5, 1, '#b88068')               # los dedos, en el canto
+    linea([[85, 80], [88, 83], [91, 82]], '#dcbc84')                                                  # la cadena
+
+
+def bolsa_apretada(x, y, w, h, n):  # una de las del ascensor: cada una con su tono, su bulto, sus arrugas y su nudo. n: cual
+    import random
+    r = random.Random(n * 7919 + 13)
+    tono = ('#1d1520', '#2b2029', '#1d1520', '#241a26')[n % 4]
+    E(x, y - h * .5 + 1, w / 2 + 1, h * .5 + 1, '#08060a')                           # la sombra que deja sobre las de detras
+    E(x, y - h * .5, w / 2, h * .5, tono)
+    for _ in range(2):                                                               # bultos: lo de dentro empuja
+        E(x + r.uniform(-.28, .28) * w, y - h * r.uniform(.25, .6), w * r.uniform(.22, .34), h * r.uniform(.2, .32), tono)
+    R(x - w * .36, y - 2, w * .72, 2, '#08060a')
+    if r.random() < .7:                                                              # el nudo: arriba, a un lado o escondido
+        kx = x + r.uniform(-.3, .3) * w; ky = y - h + r.randint(0, 3); d = r.choice((-1, 1))
+        P([[kx - 2, ky + 2], [kx + 2, ky + 2], [kx + d * r.randint(3, 6), ky - r.randint(2, 4)], [kx, ky], [kx - d * r.randint(2, 5), ky - r.randint(1, 4)]], tono)
+        R(kx - 1, ky + 1, 2, 2, '#08060a'); R(kx + d * 2, ky - 2, 1, 1, NEGRO_L)
+    for _ in range(r.randint(2, 4)):                                                 # arrugas
+        ax, ay = x + r.uniform(-.38, .38) * w, y - h * r.uniform(.15, .8)
+        pts = [[ax, ay]]
+        for _ in range(r.randint(1, 2)):
+            ax += r.uniform(-.22, .22) * w; ay += r.uniform(-.28, .28) * h
+            pts.append([ax, min(ay, y - 2)])
+        linea(pts, NEGRO_M)
+    if r.random() < .6:                                                              # un brillo, donde le da el tubo
+        bx, by = x + r.uniform(-.3, .2) * w, y - h * r.uniform(.55, .85)
+        linea([[bx, by], [bx + r.uniform(2, 6), by - r.uniform(0, 3)]], NEGRO_L)
+
+
+# (x, base, ancho, alto): apretadas, cada una de un tamano, de arriba abajo para que las de abajo monten
+BOLSAS_ASCENSOR = [(133, 50, 22, 22), (156, 54, 31, 26), (183, 49, 24, 20),
+                   (142, 70, 35, 24), (171, 68, 19, 17), (189, 73, 22, 25),
+                   (131, 90, 18, 22), (152, 93, 28, 21), (178, 95, 31, 24),
+                   (139, 114, 30, 25), (163, 110, 20, 18), (185, 116, 26, 23),
+                   (130, 133, 17, 19), (148, 135, 25, 21), (171, 131, 29, 18), (191, 136, 17, 21),
+                   (136, 150, 27, 18), (158, 150, 21, 16), (180, 150, 32, 20)]
+
+
+def rellano(abierto=False, el=True, vecina=False):
     R(0, 0, W, H, '#b9b2a4'); R(0, 0, W, 8, '#76707a')
     R(0, 150, W, 30, '#8a8478')
     for i in range(9):
         P([[i * 40, 150], [i * 40 + 1, 150], [i * 52 - 46, 180], [i * 52 - 48, 180]], '#5b5666')
     R(0, 164, W, 1, '#5b5666'); R(0, 148, W, 2, '#4c4650')
-    # la puerta de casa, a la derecha, y la escalera, a la izquierda
+    # la puerta de casa, a la derecha; la de la vecina y la escalera, a la izquierda
     R(258, 34, 46, 114, '#5a4032'); R(262, 38, 38, 110, '#8d775f'); R(266, 86, 4, 6, '#e3c98a'); R(274, 60, 14, 3, '#dcbc84')
+    puerta_vecina(vecina)
     R(0, 96, 70, 3, '#4c4650')
     for i in range(6):
         R(i * 12, 99, 2, 51 + i * 2, '#4c4650')
@@ -331,17 +386,14 @@ def rellano(abierto=False, el=True):
     else:
         R(120, 30, 80, 120, '#120d16')
         R(120, 30, 6, 120, '#a8a3a6'); R(194, 30, 6, 120, '#a8a3a6')
-        # lleno de bolsas negras, hasta el techo
-        filas = [(150, [(140, 34, 30), (168, 36, 30), (186, 30, 28)]), (128, [(134, 30, 28), (158, 36, 30), (184, 32, 28)]),
-                 (106, [(142, 34, 28), (172, 34, 30)]), (84, [(134, 30, 26), (160, 36, 28), (186, 30, 26)]),
-                 (62, [(146, 34, 26), (176, 32, 26)]), (44, [(136, 30, 20), (162, 34, 20), (186, 28, 18)])]
-        for y, bs in filas:
-            for k, (x, w, h) in enumerate(bs):
-                bolsa(x, y, w, h, k % 2)
-        R(120, 28, 80, 2, '#4c4650'); R(112, 20, 8, 130, '#76707a'); R(200, 20, 8, 130, '#76707a')
-        bolsa(150, 158, 30, 22, 0)      # una se ha salido
+        # lleno de bolsas negras, hasta el techo. Ninguna sale del hueco: lo que asoma del marco se recorta
+        antes = A.g.a.copy()
+        for n, b in enumerate(BOLSAS_ASCENSOR):
+            bolsa_apretada(*b, n)
+        fuera = np.ones((H, W), bool); fuera[30:150, 126:194] = False
+        A.g.a[fuera] = antes[fuera]
     if el:
-        vestido_espaldas(182 if abierto else 178, 72, 0)
+        vestido_espaldas(224 if vecina else (182 if abierto else 178), 72, 0)
 
 
 def luz_rellano(x, y):              # un tubo, arriba: blanco y frio

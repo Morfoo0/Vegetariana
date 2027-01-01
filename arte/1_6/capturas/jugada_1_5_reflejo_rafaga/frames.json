@@ -1,0 +1,41 @@
+{
+  "everyN": 11,
+  "elapsedMs": 1107,
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame-000.png",
+      "ms": 6,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 1,
+      "file": "frame-001.png",
+      "ms": 283,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 2,
+      "file": "frame-002.png",
+      "ms": 557,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 3,
+      "file": "frame-003.png",
+      "ms": 832,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 4,
+      "file": "frame-004.png",
+      "ms": 1107,
+      "width": 320,
+      "height": 240
+    }
+  ]
+}

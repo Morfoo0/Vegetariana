@@ -1,0 +1,15 @@
+nombre, ancho, alto, x, y (esquina inferior izquierda, como las pide AGS)
+esposa_normal, 48, 66, 76, 112
+esposa_risa, 48, 66, 76, 112
+esposa_congelada, 48, 66, 76, 112
+director_normal, 48, 68, 136, 112
+director_risa, 48, 68, 136, 112
+director_congelada, 48, 68, 136, 112
+companero_normal, 48, 65, 196, 112
+companero_risa, 48, 65, 196, 112
+companero_congelada, 48, 65, 196, 112
+ella_blusa, 40, 82, 92, 180
+marido_traje, 40, 84, 190, 180
+mesa_1, 260, 80, 30, 180
+mesa_2, 260, 80, 30, 180
+mesa_3, 260, 80, 30, 180

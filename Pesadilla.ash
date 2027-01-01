@@ -20,7 +20,9 @@ enum PiezaCamino {
                     // 3 mas cerca y en el suelo de la cocina (1.5)
   eCaminoCocina,    // 1.5: la cocina de casa, sin color y con el reloj sin agujas. Variante: 0 vacia, 1 hay alguien demasiado cerca
   eCaminoVentana    // 1.5: la ventana de la cocina. Variante: 0 con su cortina, 1 las cinco piezas cuelgan donde estaba,
-                    // 2 giran despacio, a la vez, hacia ella, 3 ya la miran
+                    // 2 giran despacio, a la vez, hacia ella, 3 ya la miran, 4 se quedan quietas de golpe y en el cristal,
+                    // entre ellas, se refleja alguien con el pelo largo, sin rasgos, que mastica.
+                    // Con la cortina (0), cada avance la hace temblar mas y marca detras una silueta que corre.
 };
 
 // Lo que empieza a sonar al llegar a un paso (LISTA.md). El vaho, los pasos, el roce y el goteo

@@ -21,7 +21,14 @@ enum TextoOpcion {
   OP_COMER,
   OP_SONASTE,
   OP_DEVOLVER,
-  OP_AYUDAR
+  OP_AYUDAR,
+  // 1.6: lo que le pregunta en cada visita; cada vez una menos
+  OP_OTRA_VEZ,
+  OP_CORBATA,
+  OP_NO_DUERMES,
+  OP_QUE_TE_HE_HECHO,
+  OP_MEDICO,
+  OP_TAMPOCO
 };
 
 // Acotaciones escritas: ocupan el sitio de un sonido que todavia no esta importado.

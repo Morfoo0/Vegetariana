@@ -24,6 +24,10 @@ import void Son_Volumen(PistaSonido pista, int volumen);
 import void Son_Parar(PistaSonido pista);
 // Un sonido suelto, una vez.
 import void Son_Una(AudioClip *clip, int volumen);
+// Lo mismo, buscando el clip por su nombre ("aTelefono"): para los que pueden no estar importados todavia.
+// Si el clip no existe no suena nada y devuelven false.
+import bool Son_BucleNombre(PistaSonido pista, String nombre, int volumen);
+import bool Son_UnaNombre(String nombre, int volumen);
 // Un solo paso: suena en la pista de pasos y se corta a los 'fotogramas'.
 import void Son_Paso(AudioClip *clip, int volumen, int fotogramas);
 // El mismo paso, otra vez, en la segunda pista de pasos: alguien pisa detras (1.5).

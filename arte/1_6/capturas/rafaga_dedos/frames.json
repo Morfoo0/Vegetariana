@@ -1,0 +1,146 @@
+{
+  "everyN": 10,
+  "elapsedMs": 4781,
+  "frames": [
+    {
+      "index": 0,
+      "file": "frame-000.png",
+      "ms": 6,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 1,
+      "file": "frame-001.png",
+      "ms": 256,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 2,
+      "file": "frame-002.png",
+      "ms": 507,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 3,
+      "file": "frame-003.png",
+      "ms": 758,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 4,
+      "file": "frame-004.png",
+      "ms": 1006,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 5,
+      "file": "frame-005.png",
+      "ms": 1256,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 6,
+      "file": "frame-006.png",
+      "ms": 1509,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 7,
+      "file": "frame-007.png",
+      "ms": 1760,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 8,
+      "file": "frame-008.png",
+      "ms": 2008,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 9,
+      "file": "frame-009.png",
+      "ms": 2258,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 10,
+      "file": "frame-010.png",
+      "ms": 2532,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 11,
+      "file": "frame-011.png",
+      "ms": 2781,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 12,
+      "file": "frame-012.png",
+      "ms": 3032,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 13,
+      "file": "frame-013.png",
+      "ms": 3282,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 14,
+      "file": "frame-014.png",
+      "ms": 3532,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 15,
+      "file": "frame-015.png",
+      "ms": 3782,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 16,
+      "file": "frame-016.png",
+      "ms": 4032,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 17,
+      "file": "frame-017.png",
+      "ms": 4284,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 18,
+      "file": "frame-018.png",
+      "ms": 4532,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "index": 19,
+      "file": "frame-019.png",
+      "ms": 4781,
+      "width": 320,
+      "height": 240
+    }
+  ]
+}
