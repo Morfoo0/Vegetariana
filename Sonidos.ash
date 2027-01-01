@@ -26,6 +26,8 @@ import void Son_Parar(PistaSonido pista);
 import void Son_Una(AudioClip *clip, int volumen);
 // Un solo paso: suena en la pista de pasos y se corta a los 'fotogramas'.
 import void Son_Paso(AudioClip *clip, int volumen, int fotogramas);
+// El mismo paso, otra vez, en la segunda pista de pasos: alguien pisa detras (1.5).
+import void Son_PasoEco(AudioClip *clip, int volumen, int fotogramas);
 import void Son_PararSueltos();
 import void Son_PararTodo();
 // Baja todo hasta callarlo en esos fotogramas. No bloquea: sirve durante un fundido.

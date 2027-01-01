@@ -13,6 +13,8 @@ import EstadoJuego Estado_Actual();
 import void Verbo_Elegir(CursorMode modo);
 // Deja encendido solo Tragar. Hay que quitarlo al salir de la escena.
 import void Verbos_SoloTragar(bool si);
+// Apaga todos los verbos aunque se pueda andar: solo queda ir hacia la puerta. Hay que quitarlo al salir de la escena.
+import void Verbos_Ninguno(bool si);
 // Apaga los verbos uno a uno; Tragar es el ultimo. Bloquea mientras dura.
 import void Verbos_Apagar();
 import void Barometro_Sumar(int n);
@@ -23,6 +25,11 @@ import void Narrar(int numero);
 import void Ella_Dice(int numero);
 import void Ella_Dice_En(int x, int y, int ancho, int numero);
 import void Voz_Dice(int numero);
+// Cualquier otro (el jefe, por telefono), en un sitio de la escena.
+import void Dice_En(Character *quien, int x, int y, int ancho, int numero);
+// Acotacion escrita en el sitio de un sonido que falta. No bloquea; se quita sola.
+import void Acotar(TextoAcotacion cual);
+import void Acotar_Quitar();
 // Frase corta que no bloquea: la unica permitida durante la barra de tiempo.
 import void Frase_Fondo(Character *quien, int numero);
 

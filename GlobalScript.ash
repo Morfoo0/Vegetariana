@@ -11,6 +11,10 @@
 #define SALA_GRANERO 9
 // 1.1 Una esposa sin nada especial: la cocina, de noche. Aqui empieza la partida.
 #define SALA_ESPOSA 10
+// 1.4 La manana de la carne: la cocina, de dia. Las dos veces en la misma sala.
+#define SALA_CARNE 11
+// 1.5 Pesadilla: la cara
+#define SALA_CARA 12
 
 // En todas las habitaciones el hotspot 1 es la puerta: se cruza con un clic, sin verbo.
 #define HOTSPOT_PUERTA 1

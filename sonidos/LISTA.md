@@ -109,3 +109,63 @@ Salen de `generar_sonidos_1_3.py`. Mismo formato: mono, 44100 Hz, 16 bits, semil
 - **Pasos 12 y 13:** siguen las risas y `masticar`.
 - **Paso 14:** las risas se cortan en seco; queda `masticar`, más alto. Sustituye a «(Las risas paran. Alguien mastica.)».
 - **Corte a negro:** `masticar` sigue un momento («(Sigue masticando.)») y después `bolsa_plastico` («(El roce de una bolsa de plástico.)»), que ya es la mañana de la 1.4.
+
+---
+
+# Sonidos de la escena 1.1 (una esposa sin nada especial)
+
+No lleva archivos nuevos: usa cuatro de la 1.2. Ya están conectados en `room10`.
+
+| Archivo | De dónde viene | Cómo suena aquí |
+|---|---|---|
+| `nevera_zumbido.wav` | 1.2 | Bucle, muy bajo: la nevera está cerrada |
+| `reloj_tic.wav` | 1.2 | Bucle, bajo |
+| `pasos_el.wav` | 1.2 | Mientras él camina |
+| `gota.wav` | 1.2 | Una sola, al final, ya a oscuras |
+
+## Qué suena en cada momento
+
+- **Al entrar:** `nevera_zumbido` muy bajo y `reloj_tic` bajo. Los dos siguen toda la escena.
+- **Cuando él camina** (al entrar, con cada clic en el suelo y al ir hacia algo): `pasos_el`, a volumen medio.
+- **Usar la nevera:** al abrirse, `nevera_zumbido` sube de muy bajo a medio. Al cerrarla (después de M9), vuelve a muy bajo.
+- **Tomar la camisa:** `pasos_el` hasta la puerta y de vuelta; mientras está en el dormitorio, solo nevera y reloj.
+- **Apagar la luz:** `reloj_tic` baja a muy bajo con el negro. Después de V1 y M18, `nevera_zumbido` sube a volumen normal; pasan dos segundos y cae `gota`, una sola. Dos segundos más y todo se apaga con un fundido. Empieza la 1.2.
+- Ella friega sin sonido propio: no hay agua ni platos. Si quieres oír el grifo, hay que generarlo.
+
+---
+
+# Sonidos de las escenas 1.4 (la mañana de la carne) y 1.5 (pesadilla: la cara)
+
+Los nuevos salen de `generar_sonidos_1_4.py`. Mismo formato: mono, 44100 Hz, 16 bits, semilla fija. **Faltan por importar**: hasta entonces, cada uno tiene su acotación escrita en pantalla.
+
+| Archivo | Dura | Bucle | Qué es | Acotación que sustituye |
+|---|---|---|---|---|
+| `telefono.wav` | 3,0 s | Sí | Dos timbrazos de inalámbrico y una pausa | «(Suena el teléfono.)» |
+| `oficina.wav` | 5,0 s | Sí | El tubo de luz del techo y teclas, lejos. Nadie habla | «(Un tubo de luz. Teclas.)» |
+| `maletin.wav` | 1,5 s | No | Los dos cierres y la tapa que sube | «(Los cierres del maletín.)» |
+| `ascensor.wav` | 3,2 s | No | El motor llega, la campana y las puertas que se abren | «(La campana del ascensor. Las puertas.)» |
+| `masticar_el.wav` | 3,6 s | Sí | Él, cenando solo: mastica despacio, con compás, y los palillos dan en el cuenco | «(Ya no mastica ella. Mastica él, despacio, solo.)» |
+
+Nombres que espero al importarlos (tipo «Ambient Sound», como los demás): `aTelefono`, `aOficina`, `aMaletin`, `aAscensor`, `aMasticar_el`.
+
+## 1.4: qué suena en cada momento
+
+- **Toda la escena, en la cocina:** `nevera_zumbido` bajo (la nevera está abierta) y `reloj_tic` muy bajo. `pasos_el` cuando él camina.
+- **Tomar la carne (M48):** `bolsa_plastico`, bajo: ella sigue con el paquete siguiente.
+- **Con la camisa puesta, a los dos segundos y medio:** `telefono`, en bucle, hasta que conteste. Si intenta salir sin contestar, sigue sonando.
+- **Al contestar «Mi mujer no se encuentra bien.»:** `bolsa_plastico`: ella ata otra bolsa.
+- **La voz y la decisión:** siguen nevera y reloj. Nada más.
+- **Devolver la carne:** `bolsa_plastico` cuando le quita las bolsas. En la cocina recogida, solo nevera y reloj. Corte: `oficina` en bucle. Tras M58, `maletin`. Con el maletín abierto, `gota` tres veces. Después `telefono` y J3. Corte a negro: se calla todo.
+- **Ayudarla:** `tarareo` de la 1.2, bajo, en bucle, desde que él se arrodilla. `bolsa_plastico` bajo con cada nudo. Cuando algo empuja desde dentro, `bolsa_plastico` muy bajo, una vez. El tarareo no se interrumpe hasta el corte.
+- **No elegir:** `pasos_el` hasta la puerta y `puerta`. En el rellano, silencio. Luego `ascensor`: al acabar de sonar las puertas, se ve lo que hay dentro.
+- **La repetición:** nevera y reloj, como al principio. Al irse, `pasos_el`, `puerta`, y un fundido se lleva lo demás.
+
+## 1.5: qué suena en cada momento
+
+- **Pasos dobles:** cada avance suena una vez (`pasos_nieve` en los pasos 1 y 2, `pasos_ella` del 3 al 7) y otra vez, más bajo, medio segundo después, en otra pista. En el paso 4 el segundo paso llega cada vez antes (de 0,4 s a 0,12 s); así sigue hasta el 7.
+- **Paso 7:** entra `masticar`, alto, en bucle.
+- **Paso 8:** ningún paso suena, ni el suyo ni el otro. `masticar` sigue.
+- **Paso 9, el charco:** sigue `masticar`.
+- **Si se para o intenta retroceder:** el goteo y `pasos_mojados`, como en la 1.3.
+- **Corte a negro:** `masticar` sigue dos segundos y medio y se convierte en `masticar_el`, que será el primer sonido de la 1.6.
+

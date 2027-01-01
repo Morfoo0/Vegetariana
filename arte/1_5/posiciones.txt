@@ -1,0 +1,6 @@
+nombre, ancho, alto, x, y (esquina inferior izquierda, como las pide AGS)
+alguien, 170, 180, 150, 180
+colgadas_0, 162, 131, 80, 131
+colgadas_1, 175, 131, 73, 131
+colgadas_2, 191, 131, 66, 131
+colgadas_3, 200, 131, 62, 131

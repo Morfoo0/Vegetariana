@@ -47,15 +47,55 @@ def silla():
     R(142, 127, 3, 16, sid); R(170, 127, 3, 16, sid)
 
 
-def camisa_en_la_silla():           # doblada sobre el respaldo, recien planchada
-    bl, sm = '#eef0ee', '#aab3be'
-    P([[146, 95], [168, 95], [169, 116], [145, 116]], bl)
-    P([[146, 95], [168, 95], [168, 98], [146, 98]], '#ffffff')
-    R(145, 116, 25, 1, sm); R(157, 98, 1, 18, sm)
-    P([[152, 95], [157, 100], [162, 95]], sm); P([[153, 95], [157, 99], [161, 95]], '#ffffff')
-    for yy in (103, 108, 113):
-        R(156, yy, 1, 1, '#4c4650')
-    P([[141, 99], [146, 97], [146, 114], [142, 115]], bl); R(142, 115, 4, 1, sm)
+def camisa_en_la_silla():           # la silueta: lo que ocupa. El detalle se pinta despues de iluminar
+    P([[147, 96], [169, 96], [169, 118], [147, 118]], '#f4f5f2')
+    R(142, 97, 5, 14, '#f4f5f2'); R(169, 97, 5, 14, '#f4f5f2')
+    R(151, 91, 14, 6, '#f4f5f2')
+
+
+def camisa_detalle():               # doblada sobre el respaldo, recien planchada: el cuello arriba y las mangas dobladas por delante
+    bl, cl, sm, so, bt = '#f2f5e6', '#cfe3d2', '#a8a3a6', '#76707a', '#4c4650'
+    R(147, 96, 22, 22, bl); R(147, 117, 22, 1, sm); R(147, 97, 1, 20, sm); R(168, 97, 1, 20, sm)
+    R(158, 100, 1, 6, sm); R(157, 102, 1, 1, bt)                            # la tapeta y un boton
+    for x0, d in ((142, 1), (173, -1)):                                     # cada manga cae del hombro y se dobla hacia dentro
+        xs = x0 if d == 1 else x0 - 4
+        R(xs, 97, 5, 14, bl); R(x0, 98, 1, 13, so); R(xs, 97, 5, 1, sm)
+        R(xs + (4 if d == 1 else 0), 99, 1, 8, sm)
+    P([[142, 107], [147, 107], [159, 110], [159, 115], [147, 112], [142, 111]], bl)         # antebrazo izquierdo
+    linea([[142, 111], [147, 112], [159, 115]], so); linea([[147, 107], [159, 110]], sm)
+    P([[173, 107], [168, 107], [157, 110], [157, 115], [168, 112], [173, 111]], bl)         # el derecho, que monta encima
+    linea([[173, 111], [168, 112], [157, 115]], so); linea([[168, 107], [157, 110]], sm)
+    R(157, 110, 1, 5, so); R(159, 110, 3, 5, cl); R(162, 111, 1, 4, so); R(160, 112, 1, 1, bt)     # el puno, con su boton
+    R(152, 110, 3, 4, cl); R(155, 110, 1, 4, so)
+    # el cuello: asoma por encima del respaldo, con sus dos picos
+    R(152, 91, 12, 4, bl); R(152, 91, 12, 1, so); R(152, 92, 1, 3, so); R(163, 92, 1, 3, so); R(153, 94, 10, 1, sm)
+    P([[151, 94], [157, 96], [155, 101], [150, 98]], bl); P([[164, 94], [158, 96], [160, 101], [165, 98]], bl)
+    linea([[151, 94], [150, 98], [155, 101], [157, 96]], so); linea([[164, 94], [165, 98], [160, 101], [158, 96]], so)
+    R(157, 96, 2, 3, so)
+
+
+def abrigo():                       # despues de iluminar: marron, con los mismos tonos que tiene en la cocina de la 1.2
+    R(255, 40, 14, 3, '#2c1a14')
+    P([[259, 43], [266, 43], [272, 52], [273, 90], [269, 92], [268, 112], [256, 112], [255, 92], [251, 90], [252, 52]], '#6b452c')
+    P([[261, 44], [264, 44], [263, 112], [261, 112]], '#482c1e'); P([[266, 46], [271, 53], [272, 88], [269, 88]], '#94673f')
+    P([[252, 52], [255, 50], [256, 90], [255, 92], [251, 90]], '#482c1e')
+    R(256, 111, 12, 1, '#2c1a14')
+
+
+def borde_de_luz(a, m, y=60, hasta=36):     # la lampara le perfila el pelo y el hombro: no se pierde contra el mueble
+    c = np.array(A.hexc('#f1e2b8'), np.uint8)
+    for yy in range(y, y + hasta):              # el ultimo pixel de cada fila, del lado de la lampara
+        xs = np.where(m[yy])[0]
+        if len(xs):
+            a[yy, xs.max()] = c
+    cols = np.where(m[y:y + 12].any(0))[0]
+    for xx in cols[len(cols) // 2:]:            # y la coronilla, de la mitad hacia la luz
+        a[np.where(m[:, xx])[0].min(), xx] = c
+    return a, m
+
+
+def despues():
+    lampara_encendida(); abrigo()
 
 
 def mesa():
@@ -131,9 +171,10 @@ def fregando(x, y, b=0):
 # ===================== luces =====================
 
 def luz_calida(x, y):
+    # Calida, pero sin amarillear: la pared tiene que seguir siendo la verde azulada de la 1.2.
     l = lamp(x, y, LAMPARA[0], LAMPARA[1] + 26, 118) * .98
     a = .27
-    return [a * 1.12 + l * 1.06, a + l * .9, a * .82 + l * .6]
+    return [a * 1.08 + l * .9, a + l * .84, a * .94 + l * .74]
 
 
 def luz_nevera_abierta(x, y):       # la luz blanca de la nevera se suma a la de la lampara
@@ -151,23 +192,23 @@ def main():
     negro = lambda: R(0, 0, W, H, '#000000')
     base = lambda: cocina(0, False)
 
-    a, _ = A.render(base, luz_calida, despues=lampara_encendida)
+    a, _ = A.render(base, luz_calida, despues=despues)
     S['cocina_cena'] = A.fondo('cocina_cena', a)
 
     # La nevera abierta: la escena entera, con su luz. Va detras de todo.
-    a, _ = A.render(lambda: cocina(1, False), luz_nevera_abierta, despues=lampara_encendida)
+    a, _ = A.render(lambda: cocina(1, False), luz_nevera_abierta, despues=despues)
     S['cocina_nevera_abierta'] = A.fondo('cocina_nevera_abierta', a)
 
-    S['camisa_silla'] = A.sprite('camisa_silla', *A.render(base, luz_calida, extra=camisa_en_la_silla))
+    S['camisa_silla'] = A.sprite('camisa_silla', *A.render(base, luz_calida, extra=camisa_en_la_silla, despues=camisa_detalle))
     for nom, llena in (('cena_llena', True), ('cena_vacia', False)):
         a, m = A.render(base, luz_calida, extra=lambda: cena(llena))
         S[nom] = A.celda(nom, a, m, 114, 138, 252, 163)
 
     for b in (0, 1):
-        a, m = A.render(base, luz_calida, extra=lambda: fregando(54, 60, b))
+        a, m = borde_de_luz(*A.render(base, luz_calida, extra=lambda: fregando(54, 60, b)))
         S['ella_friega_%d' % b] = A.celda('ella_friega_%d' % b, a, m, 34, 58, 74, 148)
     # La luz de la nevera le da en la espalda y deja de fregar.
-    a, m = A.render(lambda: cocina(1, False), luz_nevera_abierta, extra=lambda: A.standing(54, 60, 0))
+    a, m = borde_de_luz(*A.render(lambda: cocina(1, False), luz_nevera_abierta, extra=lambda: A.standing(54, 60, 0)))
     S['ella_quieta_luz'] = A.celda('ella_quieta_luz', a, m, 34, 58, 74, 148)
 
     def cel(nom, fn, x0, y0, x1, y1):
