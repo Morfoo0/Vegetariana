@@ -1,6 +1,6 @@
 nombre, ancho, alto, x, y (esquina inferior izquierda, como las pide AGS)
-dedos_0, 14, 80, 178, 144
-dedos_1, 14, 80, 178, 144
+dedos_0, 20, 80, 178, 144
+dedos_1, 20, 80, 178, 144
 cena_1, 152, 28, 104, 164
 cena_1_comida, 152, 28, 104, 164
 cena_2, 152, 28, 104, 164

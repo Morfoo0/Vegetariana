@@ -146,7 +146,7 @@ def luz_ventana(x, y):
     return [.42 + l, .42 + l, .42 + l]
 
 
-GANCHOS = [84, 122, 160, 198, 236]
+GANCHOS = [66, 98, 129, 221, 252]        # dos se apartan: queda un hueco en el centro, y ahi el reflejo
 ORDEN = [0, 1, 3, 2, 4]                 # costillar, pierna, media canal (la larga, en el centro), falda, paletilla
 GIRO = [.2, .48, .8, 1.0]               # cuanto se les ve de frente en cada fotograma
 
@@ -164,27 +164,28 @@ def luz_colgadas(x, y):             # la misma claridad sin origen; lo mojado br
 
 
 def reflejo(f):
-    """Paso 8: en el cristal, en el hueco que dejan las piezas, alguien con el pelo largo. Sin un solo rasgo. Mastica.
-    f 0..2: la mandibula baja y sube, y un carrillo se llena y luego el otro."""
-    cx, cy = 216, 101
-    baja = (0, 2, 1)[f]
-    E(cx, cy - 3, 20, 20, '#4c4650')                                                    # el cristal le perfila el pelo: sin eso no se la ve
-    P([[cx - 20, cy - 3], [cx - 24, 130], [cx - 8, 130], [cx - 10, cy + 4]], '#4c4650')
-    P([[cx + 20, cy - 3], [cx + 24, 130], [cx + 8, 130], [cx + 10, cy + 4]], '#4c4650')
-    E(cx, cy - 3, 19, 19, '#08060a')                                                    # el pelo, que cae hasta el alfeizar
-    P([[cx - 19, cy - 3], [cx - 23, 130], [cx - 9, 130], [cx - 11, cy + 4]], '#08060a')
-    P([[cx + 19, cy - 3], [cx + 23, 130], [cx + 9, 130], [cx + 11, cy + 4]], '#08060a')
-    P([[cx - 20, 122], [cx - 32, 126], [cx - 36, 130], [cx + 36, 130], [cx + 32, 126], [cx + 20, 122]], '#2b2029')     # los hombros
-    R(cx - 4, cy + 13, 9, 9 + baja, '#5a545e')                                          # el cuello
-    E(cx, cy + 1, 11, 14, '#7c7680')                                                    # el ovalo: liso
-    P([[cx - 9, cy + 6], [cx + 9, cy + 6], [cx + 6, cy + 15 + baja], [cx - 6, cy + 15 + baja]], '#7c7680')     # la mandibula
+    """Paso 8: en el cristal, en el hueco que dejan las piezas en el centro, alguien con el pelo largo. Sin un solo rasgo. Mastica.
+    f 0..2: la mandibula baja y sube, y un carrillo se llena y luego el otro. Los travesanos de la ventana la cruzan."""
+    cx, cy, s = 175, 84, 2
+    baja = (0, 2, 1)[f] * s
+    X = lambda d: cx + d * s
+    Y = lambda d: cy + d * s
+    E(cx, Y(-3), 20 * s, 20 * s, '#4c4650')                                             # el cristal le perfila el pelo: sin eso no se la ve
+    P([[X(-20), Y(-3)], [X(-24), 130], [X(-8), 130], [X(-10), Y(4)]], '#4c4650')
+    P([[X(20), Y(-3)], [X(24), 130], [X(8), 130], [X(10), Y(4)]], '#4c4650')
+    E(cx, Y(-3), 19 * s, 19 * s, '#08060a')                                             # el pelo, que cae hasta el alfeizar
+    P([[X(-19), Y(-3)], [X(-23), 130], [X(-9), 130], [X(-11), Y(4)]], '#08060a')
+    P([[X(19), Y(-3)], [X(23), 130], [X(9), 130], [X(11), Y(4)]], '#08060a')
+    R(X(-4), Y(13), 9 * s, 130 - Y(13), '#5a545e')                                      # el cuello
+    E(cx, Y(1), 11 * s, 14 * s, '#7c7680')                                              # el ovalo: liso
+    P([[X(-9), Y(6)], [X(9), Y(6)], [X(6), Y(15) + baja], [X(-6), Y(15) + baja]], '#7c7680')     # la mandibula
     if f == 1:
-        E(cx - 9, cy + 9, 4, 4, '#7c7680')                                              # un carrillo
+        E(X(-9), Y(9), 4 * s, 4 * s, '#7c7680')                                         # un carrillo
     if f == 2:
-        E(cx + 9, cy + 9, 4, 4, '#7c7680')                                              # y luego el otro
-    E(cx + 4, cy + 2, 5, 11, '#6a646e')                                                 # sombra a un lado: volumen, no rasgos
+        E(X(9), Y(9), 4 * s, 4 * s, '#7c7680')                                          # y luego el otro
+    E(X(4), Y(2), 5 * s, 11 * s, '#6a646e')                                             # sombra a un lado: volumen, no rasgos
     for j in range(3):                                                                  # mechones que cruzan el ovalo
-        P([[cx - 9 + j * 8, cy - 14], [cx - 8 + j * 8, cy - 14], [cx - 10 + j * 9 + (j % 2) * 2, cy + 2 + j * 3], [cx - 11 + j * 9 + (j % 2) * 2, cy + 2 + j * 3]], '#08060a')
+        P([[X(-9 + j * 8), Y(-14)], [X(-7 + j * 8), Y(-14)], [X(-9 + j * 9 + (j % 2) * 2), Y(2 + j * 3)], [X(-11 + j * 9 + (j % 2) * 2), Y(2 + j * 3)]], '#08060a')
 
 
 def en_el_cristal(m):               # el reflejo solo existe en el cristal: ni en el marco ni en los travesanos
@@ -249,7 +250,7 @@ def main():
     S['suelo_cocina'] = A.fondo('suelo_cocina', gris(suelo, luz_suelo)[0])
     for f in range(3):                  # el reflejo en el cristal: tres fotogramas, mastica
         a, m = gris(lambda: pared_ventana(False), luz_reflejo, extra=lambda: reflejo(f))
-        S['reflejo_%d' % f] = A.celda('reflejo_%d' % f, a, en_el_cristal(m), 178, 77, 256, 130)
+        S['reflejo_%d' % f] = A.celda('reflejo_%d' % f, a, en_el_cristal(m), 64, 20, 256, 130)
 
     with open(os.path.join(A.SALIDA, 'posiciones.txt'), 'w', encoding='utf-8') as f:
         f.write('nombre, ancho, alto, x, y (esquina inferior izquierda, como las pide AGS)\n')

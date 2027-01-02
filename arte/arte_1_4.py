@@ -320,8 +320,11 @@ def puerta_vecina(asoma=False):    # la de la vecina, entre la escalera y el asc
     R(80, 120, 5, 28, '#8a8478'); R(72, 140, 13, 8, '#3a3440')                                       # la falda asoma
     R(76, 79, 6, 6, '#c89a80')                                                                       # el cuello
     E(78, 70, 6, 8, '#dcaa8a'); R(72, 64, 4, 12, '#120d16')                                          # la cara, media en sombra
-    P([[72, 62], [76, 58], [83, 59], [85, 64], [85, 68], [81, 64], [74, 65], [72, 70]], '#a8a3a6')    # el pelo
-    E(75, 58, 3, 3, '#a8a3a6'); R(73, 60, 2, 1, '#76707a')                                           # el mono
+    for hx, hy in ((73, 65), (74, 61), (77, 59), (81, 59), (84, 61), (85, 65), (72, 69), (79, 61)):   # el pelo: corto, gris, de permanente
+        E(hx, hy, 3, 3, '#a8a3a6')
+    for hx, hy in ((74, 60), (78, 58), (82, 59), (85, 63), (72, 66), (76, 62), (81, 62)):             # los rizos
+        R(hx, hy, 1, 1, '#f2f5e6'); R(hx + 1, hy + 1, 1, 1, '#76707a')
+    R(82, 71, 2, 1, '#b88068'); R(78, 75, 1, 2, '#b88068'); R(77, 80, 4, 1, '#b88068')               # las arrugas, y la papada
     R(79, 69, 3, 1, '#2b2029'); R(80, 70, 1, 1, '#08060a'); R(78, 67, 4, 1, '#76707a')              # un ojo, y la ceja
     R(81, 72, 1, 3, '#b88068'); R(79, 77, 3, 1, '#8a5a4c')                                           # nariz y boca, apretada
     R(84, 92, 5, 7, '#dcaa8a'); R(84, 94, 5, 1, '#b88068'); R(84, 96, 5, 1, '#b88068')               # los dedos, en el canto
@@ -337,10 +340,10 @@ def bolsa_apretada(x, y, w, h, n):  # una de las del ascensor: cada una con su t
     for _ in range(2):                                                               # bultos: lo de dentro empuja
         E(x + r.uniform(-.28, .28) * w, y - h * r.uniform(.25, .6), w * r.uniform(.22, .34), h * r.uniform(.2, .32), tono)
     R(x - w * .36, y - 2, w * .72, 2, '#08060a')
-    if r.random() < .7:                                                              # el nudo: arriba, a un lado o escondido
+    if r.random() < .85:                                                             # el nudo: dos orejas de plastico, arriba o a un lado
         kx = x + r.uniform(-.3, .3) * w; ky = y - h + r.randint(0, 3); d = r.choice((-1, 1))
-        P([[kx - 2, ky + 2], [kx + 2, ky + 2], [kx + d * r.randint(3, 6), ky - r.randint(2, 4)], [kx, ky], [kx - d * r.randint(2, 5), ky - r.randint(1, 4)]], tono)
-        R(kx - 1, ky + 1, 2, 2, '#08060a'); R(kx + d * 2, ky - 2, 1, 1, NEGRO_L)
+        P([[kx - 2, ky + 2], [kx + 2, ky + 2], [kx + d * r.randint(4, 7), ky - r.randint(3, 6)], [kx, ky], [kx - d * r.randint(3, 6), ky - r.randint(2, 5)]], '#2b2029')
+        R(kx - 1, ky + 1, 3, 2, '#08060a'); R(kx + d * 2, ky - 2, 2, 1, NEGRO_L); R(kx - d * 2, ky - 1, 1, 1, '#a8a3a6')
     for _ in range(r.randint(2, 4)):                                                 # arrugas
         ax, ay = x + r.uniform(-.38, .38) * w, y - h * r.uniform(.15, .8)
         pts = [[ax, ay]]
@@ -348,9 +351,14 @@ def bolsa_apretada(x, y, w, h, n):  # una de las del ascensor: cada una con su t
             ax += r.uniform(-.22, .22) * w; ay += r.uniform(-.28, .28) * h
             pts.append([ax, min(ay, y - 2)])
         linea(pts, NEGRO_M)
-    if r.random() < .6:                                                              # un brillo, donde le da el tubo
-        bx, by = x + r.uniform(-.3, .2) * w, y - h * r.uniform(.55, .85)
-        linea([[bx, by], [bx + r.uniform(2, 6), by - r.uniform(0, 3)]], NEGRO_L)
+    import math
+    a0 = r.uniform(200, 235)                                                         # el plastico brilla: un arco arriba, donde le da el tubo
+    arco = [[x + (w / 2 - 2) * math.cos(math.radians(a)), y - h * .5 + (h * .5 - 2) * math.sin(math.radians(a))] for a in range(int(a0), int(a0) + r.randint(30, 60), 8)]
+    if len(arco) > 1:
+        linea(arco, NEGRO_L)
+    for _ in range(r.randint(2, 3)):                                                 # y destellos cortos en los pliegues, casi blancos
+        bx, by = x + r.uniform(-.32, .25) * w, y - h * r.uniform(.35, .85)
+        linea([[bx, by], [bx + r.uniform(2, 5), by - r.uniform(0, 2)]], '#76707a'); R(bx + 1, by - 1, 1, 1, '#f2f5e6')
 
 
 # (x, base, ancho, alto): apretadas, cada una de un tamano, de arriba abajo para que las de abajo monten

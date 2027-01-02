@@ -169,3 +169,26 @@ Nombres que espero al importarlos (tipo «Ambient Sound», como los demás): `aT
 - **Si se para o intenta retroceder:** el goteo y `pasos_mojados`, como en la 1.3.
 - **Corte a negro:** `masticar` sigue dos segundos y medio y se convierte en `masticar_el`, que será el primer sonido de la 1.6.
 
+
+## 1.7: sonidos nuevos (`generar_sonidos_1_7.py`)
+
+| Archivo | Dura | Bucle | Qué es |
+|---|---|---|---|
+| `restaurante.wav` | 6,0 s | Sí | El murmullo de otras mesas, loza y cubiertos, lejos |
+| `aplauso.wav` | 4,0 s | Sí | Una mesa pequeña que aplaude: tres o cuatro personas, cada una a su ritmo |
+
+Nombres que espero al importarlos (tipo «Ambient Sound»): `aRestaurante`, `aAplauso`. Sigue faltando `aMaletin` (`maletin.wav`, de la 1.4).
+Mientras no estén importados, esos momentos quedan en silencio: el juego los busca por nombre y no falla.
+
+## 1.7: qué suena en cada momento
+
+- **Toda la cena:** `restaurante`, bajo.
+- **Las risas tras C1:** `risas_lejanas`. Se cortan cuando el director pregunta.
+- **Defenderla:** silencio; luego `aplauso` en bucle, que sigue cuando las manos ya están quietas, hasta el corte.
+- **Mentir:** se calla el restaurante. Nada más.
+- **No elegir (primera vez):** se calla todo. Ríen sin sonido.
+- **Contar el sueño:** `risas_lejanas`, alto; entra `masticar` por debajo, sube, y las risas se van.
+- **Irse:** `pasos_nieve` y `respiracion`. En negro, `puerta`. Tras la puerta, otra vez `restaurante`.
+- **«Probemos otra vez»:** silencio, con la risa congelada.
+- **Lo que ocurre:** `restaurante` sube.
+- **La puerta cerrada:** `reloj_tic` muy bajo, `pasos_el`, `puerta`, y silencio total hasta la mañana (`nevera_zumbido`, `reloj_tic`).

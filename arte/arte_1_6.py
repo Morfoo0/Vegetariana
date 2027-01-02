@@ -135,16 +135,23 @@ def nevera_abierta(v):              # 1: verdura, y la luz de dentro sin nada qu
         P([[fx + 51, fy + y], [fx + 45 + a, fy + y], [fx + 45 + a, fy + y + 4], [fx + 51, fy + y + 3]], '#eef4ea')
 
 
-def dedos(aprieta=0):               # visita 3: la nevera no se abre. Cede un dedo de ancho, y por la rendija se ve quien la sujeta
+def dedos(aprieta=0):               # visita 3: la nevera no se abre. Cede un palmo, y por la rendija, con la luz blanca de dentro detras, los dedos que la sujetan
     fx, fy = 182, 36
-    R(fx - 2, fy + 30, 6, 76, '#08060a')                                                     # la rendija: dentro no hay luz
-    R(fx + 4, fy + 30, 2, 76, '#aab3ae'); R(fx + 6, fy + 30, 1, 76, '#f2f5e6')               # el canto de la puerta, que se ha movido
-    sk, skd, un = '#f0cfb0', '#dcaa8a', '#f2f5e6'
-    for i in range(4):                                                                       # cuatro dedos, por dentro, doblados sobre el canto
-        y = fy + 60 + i * 5
-        R(fx + 1, y, 8 - (i == 3), 3, sk); R(fx + 1, y + 2, 8 - (i == 3), 1, skd)
-        R(fx + 7 - (i == 3), y, 2, 2, un if not aprieta else '#ffffff')                       # la una; al apretar, se pone blanca
-        R(fx + 3, y, 1, 3, skd)                                                              # el nudillo
+    R(fx + 2, fy + 30, 2, 76, '#aab3ae'); R(fx + 4, fy + 30, 1, 76, '#f2f5e6')               # el canto de la puerta, que se ha movido
+
+
+def dedos_luz(aprieta=0):           # despues de iluminar: la rendija es lo unico blanco de la cocina, y los dedos se recortan contra ella
+    fx, fy = 182, 36
+    R(fx + 5, fy + 30, 9, 76, '#f6faee'); R(fx + 14, fy + 30, 1, 76, '#cfe3d2')
+    sk, skd = '#dcaa8a', '#8a5a4c'
+    for i in range(4):                                                                       # cuatro dedos, largos, arriba, doblados sobre el canto
+        y = fy + 33 + i * 7
+        w = 13 - (i == 0) - 2 * (i == 3)
+        R(fx - 1, y, w, 5, sk); R(fx - 1, y + 4, w, 1, skd); R(fx - 1, y, 1, 5, skd)
+        R(fx + 4, y, 1, 5, skd); R(fx + 8, y + 1, 1, 3, skd)                                 # los nudillos
+        R(fx - 1, y + 1, 3, 3, '#f2f5e6' if not aprieta else '#ffffff')                      # la una; al apretar, se pone blanca
+        if aprieta:
+            R(fx + 2, y, 3, 5, '#f0cfb0')                                                    # y la yema, tambien
 
 
 # ===================== las luces =====================
@@ -377,14 +384,19 @@ def mesa_arriba(k):
             R(176, 100, 4, 2, '#74883c')
             palillos_arriba(134, 92, cruzados=True)
     else:                           # dos cuencos. El de ella, vacio y limpio
-        cuenco_arriba(160, 44, 26, None)
-        E(153, 37, 5, 3, '#ffffff')                                                          # brilla: no se ha usado
-        cuenco_arriba(160, 132, 26, '#f6f3ea', .45)
+        for bx, by, resto in ((160, 44, False), (160, 132, True)):                           # con borde y fondo: se ve que estan vacios
+            cuenco_arriba(bx, by, 28, None)
+            E(bx, by, 24, 24, '#b9b2a4'); E(bx - 1, by - 1, 22, 22, '#d8d0c0'); E(bx + 1, by + 2, 17, 17, '#efe8d8')      # la pared, en sombra por un lado
+            E(bx + 1, by + 2, 9, 9, '#b9b2a4'); E(bx + 1, by + 2, 8, 8, '#f6f3ea')                                       # el fondo, con su cerco
+            if resto:                                                                        # en el suyo, tres granos pegados
+                for a_, b_ in ((-5, 6), (4, 9), (8, -3)):
+                    R(bx + a_, by + b_, 2, 1, '#ffffff'); R(bx + a_, by + b_ + 1, 2, 1, '#b9b2a4')
+        E(150, 33, 5, 3, '#ffffff')                                                          # el de ella brilla: no se ha usado
         palillos_arriba(204, 128)
 
 
 def luz_mesa(k):
-    f = (1.0, .9, .78, .68, .56)[k]
+    f = (1.0, .9, .78, .68, .72)[k]
     def luz(x, y):
         l = lamp(x, y, 160, 90, 150) * .7
         a = .34 * f
@@ -406,8 +418,8 @@ def main():
         S['cocina_%d_nevera' % v] = A.fondo('cocina_%d_nevera' % v, a)
     # La tercera vez no se abre.
     for k in (0, 1):
-        a, m = A.render(base[3], LUZ[3], extra=lambda: dedos(k))
-        S['dedos_%d' % k] = A.celda('dedos_%d' % k, a, m, 178, 64, 192, 144)
+        a, m = A.render(base[3], LUZ[3], extra=lambda: (dedos(k), dedos_luz(k)), despues=lambda: dedos_luz(k))
+        S['dedos_%d' % k] = A.celda('dedos_%d' % k, a, m, 178, 64, 198, 144)
 
     for v in (1, 2, 3):
         for comida in (False, True):

@@ -17,6 +17,9 @@
 #define SALA_CARA 12
 // 1.6 Los meses: la misma cocina en tres visitas
 #define SALA_MESES 13
+// 1.7 La cena con el director, y esa noche: la puerta cerrada
+#define SALA_CENA 14
+#define SALA_PUERTA 15
 
 // En todas las habitaciones el hotspot 1 es la puerta: se cruza con un clic, sin verbo.
 #define HOTSPOT_PUERTA 1

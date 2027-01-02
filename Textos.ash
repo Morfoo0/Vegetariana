@@ -28,19 +28,16 @@ enum TextoOpcion {
   OP_NO_DUERMES,
   OP_QUE_TE_HE_HECHO,
   OP_MEDICO,
-  OP_TAMPOCO
-};
-
-// Acotaciones escritas: ocupan el sitio de un sonido que todavia no esta importado.
-// Cuando el sonido se conecte, su acotacion se quita de aqui.
-enum TextoAcotacion {
-  AC_TELEFONO,
-  AC_OFICINA,
-  AC_MALETIN,
-  AC_ASCENSOR,
-  AC_MASTICA_EL
+  OP_TAMPOCO,
+  // 1.7: las tres decisiones de la cena
+  OP_DEJENLA,
+  OP_ESTOMAGO,
+  OP_TUVO_SUENO,
+  OP_NOS_VAMOS,
+  OP_BOCADO,
+  OP_BOCADO_FAVOR
 };
 
 import String Linea(Character *quien, int numero);
 import String Opcion(TextoOpcion cual);
-import String Acotacion(TextoAcotacion cual);
+
